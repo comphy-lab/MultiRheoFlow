@@ -332,35 +332,71 @@ def process_template_for_assets(template_path: Path) -> str:
         print(f"Error processing template: {e}")
         return ""
 
+# Basilisk release installed for the docs build (unchanged pin), and the
+# ref-locked installer that installs it. The installer is fetched by the commit
+# behind release tag v2026-08-30 and verified by SHA-256 before it runs: the
+# copies at earlier tags fail on a release with an empty patches/ folder, and
+# the unified installer on main needs scripts/ files a lone download lacks.
+BASILISK_RELEASE_REF = 'v2026-01-13'
+BASILISK_INSTALLER_URL = (
+    'https://raw.githubusercontent.com/comphy-lab/basilisk-C/'
+    'c9af3a0de08c0862b7586fde17d8afc94479c31b/reset_install_basilisk-ref-locked.sh'
+)
+BASILISK_INSTALLER_SHA256 = '87e21c7b27577278b30214cdc0bd88b448484bda6826cefd569b89843580a034'
+BASILISK_INSTALLER_MAX_BYTES = 1_000_000
+
+
 def install_basilisk() -> bool:
     """
-    Auto-install basilisk from comphy-lab/basilisk-C using mode=4 (ref-locked).
+    Auto-install Basilisk from comphy-lab/basilisk-C at a pinned release.
 
-    Downloads and runs the reset_install_basilisk.sh script with mode=4 to fetch
-    pre-built binaries from a specific release tag. Cleans up the install script
-    after successful installation.
+    Downloads the pinned ref-locked installer, verifies its SHA-256 digest and
+    runs it from memory in the repository root (no installer file is written),
+    installing BASILISK_RELEASE_REF. Its $0 points into an empty temporary
+    directory, so the installer resolves optional helpers there rather than
+    sourcing files from this checkout; the install root stays REPO_ROOT.
 
     Returns:
         True if installation succeeded; False otherwise.
     """
+    import hashlib
+    import tempfile
+    import urllib.error
+    import urllib.request
+
     print("Basilisk not found. Installing from comphy-lab/basilisk-C...")
 
-    cmds = [
-        "curl -sLO https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk.sh",
-        "chmod +x reset_install_basilisk.sh",
-        "./reset_install_basilisk.sh --mode=4 --ref=v2026-01-13 --hard"
-    ]
+    try:
+        request = urllib.request.Request(
+            BASILISK_INSTALLER_URL, headers={'User-Agent': 'comphy-docs-build'})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            installer = response.read(BASILISK_INSTALLER_MAX_BYTES + 1)
+    except (OSError, urllib.error.URLError) as error:
+        print(f"Failed to install basilisk: could not download installer: {error}")
+        return False
+    if len(installer) > BASILISK_INSTALLER_MAX_BYTES:
+        print("Failed to install basilisk: installer exceeds size limit")
+        return False
+    digest = hashlib.sha256(installer).hexdigest()
+    if digest != BASILISK_INSTALLER_SHA256:
+        print("Failed to install basilisk: installer SHA-256 mismatch "
+              f"(expected {BASILISK_INSTALLER_SHA256}, got {digest})")
+        return False
 
-    for cmd in cmds:
-        result = subprocess.run(cmd, shell=True, cwd=REPO_ROOT)
-        if result.returncode != 0:
-            print(f"Failed to install basilisk: {cmd}")
-            return False
-
-    # Clean up install script
-    install_script = REPO_ROOT / "reset_install_basilisk.sh"
-    if install_script.exists():
-        install_script.unlink()
+    with tempfile.TemporaryDirectory(prefix='basilisk-installer-') as empty:
+        # Not a file: the installer then keeps $PWD (REPO_ROOT) as install root.
+        argv0 = os.path.join(empty, 'reset_install_basilisk-ref-locked.sh')
+        result = subprocess.run(
+            ['bash', '-c', installer.decode('utf-8'), argv0,
+             f'--ref={BASILISK_RELEASE_REF}', '--hard'],
+            cwd=REPO_ROOT, stdin=subprocess.DEVNULL,
+        )
+    if result.returncode != 0:
+        print(f"Failed to install basilisk: installer exited {result.returncode}")
+        return False
+    if not LITERATE_C_SCRIPT.is_file():
+        print(f"Failed to install basilisk: {LITERATE_C_SCRIPT} was not produced")
+        return False
 
     print("Basilisk installed successfully.")
     return True
@@ -2615,7 +2651,7 @@ def main():
     Creates the documentation output directory, optionally cleans existing HTML files if force rebuild is enabled, copies all required assets, processes each supported source file into HTML with appropriate post-processing, generates index pages for directories and the main index from README.md, and creates robots.txt and sitemap.xml for search engines. Also copies additional JavaScript files required for Basilisk integration and cleans up temporary files.
     """
     if not validate_config():
-        return
+        return 1
     
     try:
         # Create docs directory
@@ -2651,13 +2687,13 @@ def main():
         assets_dir = REPO_ROOT / '.github' / 'assets'
         if not copy_assets(assets_dir, DOCS_DIR):
             print("Failed to copy assets.")
-            return
+            return 1
         
         # Find source files
         source_files = find_source_files(REPO_ROOT, SOURCE_DIRS)
         if not source_files:
             print("No source files found.")
-            return
+            return 1
         
         # Dictionary for generated files
         generated_files = {}
@@ -2705,7 +2741,7 @@ def main():
         print("\nGenerating main index.html...")
         if not generate_index(README_PATH, INDEX_PATH, generated_files, DOCS_DIR, REPO_ROOT):
             print("Failed to generate index.html.")
-            return
+            return 1
         
         # Generate robots.txt and sitemap
         print("\nGenerating robots.txt...")
@@ -2715,6 +2751,12 @@ def main():
         generate_sitemap(DOCS_DIR, generated_files)
         
         SANITISER_STAMP.write_text(SANITISER_VERSION + "\n", encoding='utf-8')
+        # Completion token for build.sh: written only after the stamp, i.e. after a
+        # complete build, and unique to this invocation.
+        _completion_file = os.environ.get('COMPHY_DOCS_COMPLETION_FILE')
+        if _completion_file:
+            Path(_completion_file).write_text(
+                os.environ.get('COMPHY_DOCS_COMPLETION_TOKEN', ''), encoding='utf-8')
         print("\nDocumentation generation complete.")
         print(f"Output generated in: {DOCS_DIR}")
 
@@ -2742,4 +2784,5 @@ def main():
                 print(f"Warning: Could not delete temporary template file: {e}")
 
 if __name__ == "__main__":
-    main()
+    # Non-zero when the build gave up, so build.sh can fail closed.
+    raise SystemExit(main())
