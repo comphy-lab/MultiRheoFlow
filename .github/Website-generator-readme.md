@@ -27,7 +27,8 @@
 ├── scripts/                   # Build and deployment scripts
 │   ├── build.sh               # Build script
 │   ├── deploy.sh              # Deployment script
-│   └── generate_docs.py       # Documentation generator
+│   ├── generate_docs.py       # Documentation generator
+│   └── html_safety.py         # HTML sanitiser/escaping for repository content
 └── workflows/                 # GitHub Actions workflows
 ```
 
