@@ -59,20 +59,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -82,13 +82,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -96,7 +96,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -105,36 +105,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -147,7 +147,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -156,12 +156,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -172,7 +172,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>simulationCases/dropImpact-EVP.c | MultiRheoFlow</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -182,19 +182,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -205,7 +205,7 @@
   <meta name="description" content="Simulates elasto-viscoplastic drop impact on a solid surface using the Basilisk two-phase solver and log-conformation rheology.">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="axi.h, case-params.h, dropimpact, grid/octree.h, grid/quadtree.h, log-conform-elastoviscoplastic-scalar-2d.h, log-conform-elastoviscoplastic-scalar-3d.h, navier-stokes/centered.h, navier-stokes/conserving.h, tension.h">
+  <meta name="keywords" content="axi.h, dropimpact, errno.h, grid/octree.h, grid/quadtree.h, log-conform-elastoviscoplastic-scalar-2d.h, log-conform-elastoviscoplastic-scalar-3d.h, navier-stokes/centered.h, string.h, two-phaseevp.h">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -258,7 +258,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -266,21 +266,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -307,11 +307,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -332,7 +332,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -340,6 +340,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -423,261 +424,256 @@ window.baseDomain = "https://comphy-lab.org/MultiRheoFlow";
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">simulationCases/dropImpact-EVP.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/MultiRheoFlow/raw/main/simulationCases/dropImpact-EVP.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
+                
                 <h1 id="drop-impact-evp">Drop Impact (EVP)</h1>
-                <p>Simulates elasto-viscoplastic drop impact on a solid
-                surface using the Basilisk two-phase solver and
-                log-conformation rheology.</p>
-                <h2 id="author">Author</h2>
-                <p>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org) CoMPhy
-                Lab Date: Feb 09, 2026</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/axi.h" title="Link to Basilisk source for axi.h"><span class="im">"axi.h"</span></a></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">// #include &quot;grid/octree.h&quot;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">// #include &quot;grid/quadtree.h&quot;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/centered.h" title="Link to Basilisk source for navier-stokes/centered.h"><span class="im">"navier-stokes/centered.h"</span></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#if AXI</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/log-conform-elastoviscoplastic-scalar-2D.h.html" title="Link to local documentation for log-conform-elastoviscoplastic-scalar-2D.h"><span class="im">"log-conform-elastoviscoplastic-scalar-2D.h"</span></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="pp">#define logFile &quot;logAxi-EVP-scalar.dat&quot;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="pp">#else</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/log-conform-elastoviscoplastic-scalar-3D.h.html" title="Link to local documentation for log-conform-elastoviscoplastic-scalar-3D.h"><span class="im">"log-conform-elastoviscoplastic-scalar-3D.h"</span></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="pp">#define logFile &quot;log3D-EVP-scalar.dat&quot;</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="pp">#endif</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="pp">#define FILTERED </span><span class="co">// Smear density and viscosity jumps</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/two-phaseEVP.h.html" title="Link to local documentation for two-phaseEVP.h"><span class="im">"two-phaseEVP.h"</span></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/conserving.h" title="Link to Basilisk source for navier-stokes/conserving.h"><span class="im">"navier-stokes/conserving.h"</span></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/tension.h" title="Link to Basilisk source for tension.h"><span class="im">"tension.h"</span></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/case-params.h.html" title="Link to local documentation for case-params.h"><span class="im">"case-params.h"</span></a><span class="pp"></span></span></code></pre></div></div>
-                <h2 id="output-cadence">Output Cadence</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define tsnap (1e-2)</span></span></code></pre></div></div>
-                <h2 id="adaptivity-tolerances">Adaptivity
-                Tolerances</h2>
-                <ul>
-                <li><code>fErr</code>: VOF error for <code>f</code></li>
-                <li><code>KErr</code>: Curvature error
-                (height-function)</li>
-                <li><code>VelErr</code>: Velocity error</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define fErr (1e-3)</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define KErr (1e-6)</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#define VelErr (1e-2)</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="pp">#define x_dist (5e-2)</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#define R2(x, y, z) (sq(x - 1. - x_dist) + sq(y) + sq(z))</span></span></code></pre></div></div>
-                <h2 id="boundary-conditions">Boundary Conditions</h2>
-                <p>Left boundary uses free-slip for faster testing.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>f<span class="op">[</span>left<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> max_level<span class="op">;</span></span></code></pre></div></div>
-                <h2 id="dimensionless-groups">Dimensionless Groups</h2>
-                <ul>
-                <li><code>We</code>: Drop Weber number</li>
-                <li><code>Ohs</code>: Solvent Ohnesorge number</li>
-                <li><code>Oha</code>: Air Ohnesorge number</li>
-                <li><code>De</code>: Deborah number</li>
-                <li><code>Ec</code>: Elasto-capillary number</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> We<span class="op">,</span> Ohs<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">,</span> tmax<span class="op">,</span> l_domain<span class="op">;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> name_out<span class="op">[</span><span class="dv">80</span><span class="op">],</span> dump_file<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> loadInputParams <span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span> params_file<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  paramEntry params<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;MAXlevel&quot;</span><span class="op">,</span> <span class="op">&amp;</span>max_level<span class="op">,</span> PARAM_KIND_INT<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;Ldomain&quot;</span><span class="op">,</span> <span class="op">&amp;</span>l_domain<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;L0&quot;</span><span class="op">,</span> <span class="op">&amp;</span>l_domain<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;tmax&quot;</span><span class="op">,</span> <span class="op">&amp;</span>tmax<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;We&quot;</span><span class="op">,</span> <span class="op">&amp;</span>We<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;Ohs&quot;</span><span class="op">,</span> <span class="op">&amp;</span>Ohs<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;Oha&quot;</span><span class="op">,</span> <span class="op">&amp;</span>Oha<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;De&quot;</span><span class="op">,</span> <span class="op">&amp;</span>De<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span><span class="st">&quot;Ec&quot;</span><span class="op">,</span> <span class="op">&amp;</span>Ec<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">}</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="op">};</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> parseCaseParams<span class="op">(</span>params_file<span class="op">,</span> params<span class="op">,</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>                         <span class="kw">sizeof</span><span class="op">(</span>params<span class="op">)/</span><span class="kw">sizeof</span><span class="op">(</span>params<span class="op">[</span><span class="dv">0</span><span class="op">]));</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h3 id="main">main()</h3>
-                <p>Sets domain parameters, material properties, and
-                launches the run.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  dtmax <span class="op">=</span> <span class="fl">1e-5</span><span class="op">;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Values taken from the terminal</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  max_level <span class="op">=</span> <span class="dv">8</span><span class="op">;</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  l_domain <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  tmax <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  We <span class="op">=</span> <span class="fl">5.0</span><span class="op">;</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  Ohs <span class="op">=</span> <span class="fl">1e-2</span><span class="op">;</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  Oha <span class="op">=</span> <span class="fl">1e-2</span> <span class="op">*</span> Ohs<span class="op">;</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  De <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  Ec <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Usage: %s [params_file]</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">==</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>loadInputParams<span class="op">(</span>argv<span class="op">[</span><span class="dv">1</span><span class="op">]))</span> <span class="op">{</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Error: failed to load params from &#39;%s&#39;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>            argv<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  L0 <span class="op">=</span> l_domain<span class="op">;</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>  init_grid <span class="op">(</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> <span class="dv">4</span><span class="op">);</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Create a folder named intermediate where all the simulation</span></span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>  <span class="co">// snapshots are stored.</span></span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span> comm<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>  sprintf <span class="op">(</span>comm<span class="op">,</span> <span class="st">&quot;mkdir -p intermediate&quot;</span><span class="op">);</span></span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  system<span class="op">(</span>comm<span class="op">);</span></span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Name of the restart file. See writingFiles event.</span></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  sprintf <span class="op">(</span>dump_file<span class="op">,</span> <span class="st">&quot;restart&quot;</span><span class="op">);</span></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>  rho1 <span class="op">=</span> <span class="fl">1.</span><span class="op">,</span> rho2 <span class="op">=</span> <span class="fl">1e-3</span><span class="op">;</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>  mu1 <span class="op">=</span> Ohs<span class="op">/</span>sqrt<span class="op">(</span>We<span class="op">),</span> mu2 <span class="op">=</span> Oha<span class="op">/</span>sqrt<span class="op">(</span>We<span class="op">);</span></span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>  G1 <span class="op">=</span> Ec<span class="op">/</span>We<span class="op">,</span> G2 <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>  lambda1 <span class="op">=</span> De<span class="op">*</span>sqrt<span class="op">(</span>We<span class="op">),</span> lambda2 <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>  tau01 <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> tau02 <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>  f<span class="op">.</span>sigma <span class="op">=</span> <span class="fl">1.0</span><span class="op">/</span>We<span class="op">;</span></span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>  run<span class="op">();</span></span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>event init <span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>restore <span class="op">(</span>file <span class="op">=</span> dump_file<span class="op">)){</span></span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>   refine<span class="op">(</span>R2<span class="op">(</span>x<span class="op">,</span>y<span class="op">,</span>z<span class="op">)</span> <span class="op">&lt;</span> <span class="op">(</span><span class="fl">1.1</span><span class="op">)</span> <span class="op">&amp;&amp;</span> R2<span class="op">(</span>x<span class="op">,</span>y<span class="op">,</span>z<span class="op">)</span> <span class="op">&gt;</span> <span class="op">(</span><span class="fl">0.9</span><span class="op">)</span></span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>          <span class="op">&amp;&amp;</span> level <span class="op">&lt;</span> max_level<span class="op">);</span></span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>   fraction <span class="op">(</span>f<span class="op">,</span> <span class="op">(</span><span class="dv">1</span><span class="op">-</span>R2<span class="op">(</span>x<span class="op">,</span>y<span class="op">,</span>z<span class="op">)));</span></span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>   foreach<span class="op">(){</span></span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    u<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span>f<span class="op">[]*</span><span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>    p<span class="op">[]</span> <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>f<span class="op">[];</span></span>
-<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>   <span class="op">}</span></span>
-<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="adaptive-mesh-refinement">Adaptive Mesh
-                Refinement</h2>
-                <p>Refines based on interface, curvature, and velocity
-                errors.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>event adapt<span class="op">(</span>i<span class="op">++){</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  scalar KAPPA<span class="op">[],</span> trA<span class="op">[];</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  curvature<span class="op">(</span>f<span class="op">,</span> KAPPA<span class="op">);</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#if dimension ==</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  foreach<span class="op">(){</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    trA<span class="op">[]</span> <span class="op">=</span> A11<span class="op">[]+</span>A22<span class="op">[]+</span>A33<span class="op">[];</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  adapt_wavelet <span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">,</span> u<span class="op">.</span>z<span class="op">,</span> KAPPA<span class="op">},</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>      <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>fErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> KErr<span class="op">},</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>      max_level<span class="op">,</span> <span class="dv">4</span><span class="op">);</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="pp">#else</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  adapt_wavelet <span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">,</span> KAPPA<span class="op">},</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>      <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>fErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> KErr<span class="op">},</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>      max_level<span class="op">,</span> <span class="dv">4</span><span class="op">);</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="pp">#endif</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="dumping-snapshots">Dumping Snapshots</h2>
-                <p>Writes restart and time-stamped snapshot dumps.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>event writingFiles <span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t <span class="op">+=</span> tsnap<span class="op">;</span> t <span class="op">&lt;=</span> tmax<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  p<span class="op">.</span>nodump <span class="op">=</span> false<span class="op">;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  dump <span class="op">(</span>file <span class="op">=</span> dump_file<span class="op">);</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  sprintf <span class="op">(</span>name_out<span class="op">,</span> <span class="st">&quot;intermediate/snapshot-%5.4f&quot;</span><span class="op">,</span> t<span class="op">);</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  dump<span class="op">(</span>file<span class="op">=</span>name_out<span class="op">);</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="ending-simulation">Ending Simulation</h2>
-                <p>Prints summary parameters at completion.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>event end <span class="op">(</span>t <span class="op">=</span> end<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Level %d, Ohs %2.1e, We %2.1e, Oha %2.1e, &quot;</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;De %2.1e, Ec %2.1e</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>            max_level<span class="op">,</span> Ohs<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="log-writing">Log Writing</h2>
-                <p>Tracks kinetic energy and aborts on blow-up or
-                decay.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>event logWriting <span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">double</span> ke <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  foreach <span class="op">(</span>reduction<span class="op">(+:</span>ke<span class="op">)){</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    ke <span class="op">+=</span> <span class="op">(</span><span class="dv">2</span><span class="op">*</span>pi<span class="op">*</span>y<span class="op">)*(</span><span class="fl">0.5</span><span class="op">*</span>rho<span class="op">(</span>f<span class="op">[])*(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])</span> <span class="op">+</span> sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[])))*</span>sq<span class="op">(</span>Delta<span class="op">);</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">static</span> <span class="dt">FILE</span> <span class="op">*</span> fp<span class="op">;</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> mode <span class="op">=</span> <span class="op">(</span>i <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">?</span> <span class="st">&quot;w&quot;</span> <span class="op">:</span> <span class="st">&quot;a&quot;</span><span class="op">;</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    fp <span class="op">=</span> fopen<span class="op">(</span>logFile<span class="op">,</span> mode<span class="op">);</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>fp <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Error opening log file</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>i <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>      fprintf<span class="op">(</span>ferr<span class="op">,</span></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;Level %d, Ohs %2.1e, We %2.1e, Oha %2.1e, &quot;</span></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;De %2.1e, Ec %2.1e</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>              max_level<span class="op">,</span> Ohs<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;i dt t ke</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>      fprintf<span class="op">(</span>fp<span class="op">,</span></span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;Level %d, Ohs %2.1e, We %2.1e, Oha %2.1e, &quot;</span></span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;De %2.1e, Ec %2.1e</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>              max_level<span class="op">,</span> Ohs<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;i dt t ke rM</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;%d %g %g %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;%d %g %g %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>    fflush<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>    fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>  assert<span class="op">(</span>ke <span class="op">&gt;</span> <span class="op">-</span><span class="fl">1e-10</span><span class="op">);</span></span>
-<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>i <span class="op">&gt;</span> <span class="fl">1e1</span> <span class="op">&amp;&amp;</span> pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>ke <span class="op">&gt;</span> <span class="fl">1e2</span> <span class="op">||</span> ke <span class="op">&lt;</span> <span class="fl">1e-8</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>      <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> message <span class="op">=</span> <span class="op">(</span>ke <span class="op">&gt;</span> <span class="fl">1e2</span><span class="op">)</span> <span class="op">?</span></span>
-<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;The kinetic energy blew up. Stopping simulation</span><span class="sc">\n</span><span class="st">&quot;</span> <span class="op">:</span></span>
-<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;kinetic energy too small now! Stopping!</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
-<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;%s&quot;</span><span class="op">,</span> message<span class="op">);</span></span>
-<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>      fp <span class="op">=</span> fopen<span class="op">(</span><span class="st">&quot;log&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">);</span></span>
-<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;%s&quot;</span><span class="op">,</span> message<span class="op">);</span></span>
-<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>      fflush<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>      fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>      dump<span class="op">(</span>file<span class="op">=</span>dump_file<span class="op">);</span></span>
-<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+<p>Simulates elasto-viscoplastic drop impact on a solid surface using
+the Basilisk two-phase solver and log-conformation rheology.</p>
+<h2 id="author">Author</h2>
+<p>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org) CoMPhy Lab Date: Feb 09,
+2026</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/axi.h" title="Link to Basilisk source for axi.h" rel="noopener noreferrer"><span class="im">"axi.h"</span></a></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// #include "grid/octree.h"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// #include "grid/quadtree.h"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/centered.h" title="Link to Basilisk source for navier-stokes/centered.h" rel="noopener noreferrer"><span class="im">"navier-stokes/centered.h"</span></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#if AXI</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/log-conform-elastoviscoplastic-scalar-2D.h.html" title="Link to local documentation for log-conform-elastoviscoplastic-scalar-2D.h" rel="noopener noreferrer"><span class="im">"log-conform-elastoviscoplastic-scalar-2D.h"</span></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define logFile </span><span class="st">"logAxi-EVP-scalar.dat"</span><span class="pp"></span><span class="dv">20</span><span class="pp"></span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#else</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/log-conform-elastoviscoplastic-scalar-3D.h.html" title="Link to local documentation for log-conform-elastoviscoplastic-scalar-3D.h" rel="noopener noreferrer"><span class="im">"log-conform-elastoviscoplastic-scalar-3D.h"</span></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define logFile </span><span class="st">"log3D-EVP-scalar.dat"</span><span class="pp"></span><span class="dv">23</span><span class="pp"></span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#endif</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define FILTERED </span><span class="co">// Smear density and viscosity jumps</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/two-phaseEVP.h.html" title="Link to local documentation for two-phaseEVP.h" rel="noopener noreferrer"><span class="im">"two-phaseEVP.h"</span></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/conserving.h" title="Link to Basilisk source for navier-stokes/conserving.h" rel="noopener noreferrer"><span class="im">"navier-stokes/conserving.h"</span></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/tension.h" title="Link to Basilisk source for tension.h" rel="noopener noreferrer"><span class="im">"tension.h"</span></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/case-params.h.html" title="Link to local documentation for case-params.h" rel="noopener noreferrer"><span class="im">"case-params.h"</span></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><span class="im">&lt;errno.h&gt;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><span class="im">&lt;string.h&gt;</span><span class="pp"></span></span></code></pre></div></div>
+<h2 id="output-cadence">Output Cadence</h2>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define tsnap </span><span class="op">(</span><span class="fl">1e-2</span><span class="op">)</span><span class="pp"></span><span class="dv">39</span><span class="pp"></span><span class="dv">40</span><span class="pp"></span></span></code></pre></div></div>
+<h2 id="adaptivity-tolerances">Adaptivity Tolerances</h2>
+<ul>
+<li><code>fErr</code>: VOF error for <code>f</code></li>
+<li><code>KErr</code>: Curvature error (height-function)</li>
+<li><code>VelErr</code>: Velocity error</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define fErr </span><span class="op">(</span><span class="fl">1e-3</span><span class="op">)</span><span class="pp"></span><span class="dv">48</span><span class="pp"></span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define KErr </span><span class="op">(</span><span class="fl">1e-6</span><span class="op">)</span><span class="pp"></span><span class="dv">49</span><span class="pp"></span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define VelErr </span><span class="op">(</span><span class="fl">1e-2</span><span class="op">)</span><span class="pp"></span><span class="dv">50</span><span class="pp"></span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define x_dist </span><span class="op">(</span><span class="fl">5e-2</span><span class="op">)</span><span class="pp"></span><span class="dv">52</span><span class="pp"></span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define R2</span><span class="op">(</span><span class="pp">x</span><span class="op">,</span><span class="pp"> y</span><span class="op">,</span><span class="pp"> z</span><span class="op">)</span><span class="pp"> </span><span class="op">(</span><span class="pp">sq</span><span class="op">(</span><span class="pp">x </span><span class="op">-</span><span class="pp"> </span><span class="fl">1.</span><span class="pp"> </span><span class="op">-</span><span class="pp"> x_dist</span><span class="op">)</span><span class="pp"> </span><span class="op">+</span><span class="pp"> sq</span><span class="op">(</span><span class="pp">y</span><span class="op">)</span><span class="pp"> </span><span class="op">+</span><span class="pp"> sq</span><span class="op">(</span><span class="pp">z</span><span class="op">))</span><span class="pp"></span><span class="dv">53</span><span class="pp"></span><span class="dv">54</span><span class="pp"></span></span></code></pre></div></div>
+<h2 id="boundary-conditions">Boundary Conditions</h2>
+<p>Left boundary uses free-slip for faster testing.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>f<span class="op">[</span>left<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> max_level<span class="op">;</span></span></code></pre></div></div>
+<h2 id="dimensionless-groups">Dimensionless Groups</h2>
+<ul>
+<li><code>We</code>: Drop Weber number</li>
+<li><code>Ohs</code>: Solvent Ohnesorge number</li>
+<li><code>Oha</code>: Air Ohnesorge number</li>
+<li><code>De</code>: Deborah number</li>
+<li><code>Ec</code>: Elasto-capillary number</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> We<span class="op">,</span> Ohs<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">,</span> tmax<span class="op">,</span> l_domain<span class="op">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">char</span> name_out<span class="op">[</span><span class="dv">80</span><span class="op">],</span> dump_file<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="dt">int</span> loadInputParams <span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span> params_file<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  paramEntry params<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"MAXlevel"</span><span class="op">,</span> <span class="op">&amp;</span>max_level<span class="op">,</span> PARAM_KIND_INT<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"Ldomain"</span><span class="op">,</span> <span class="op">&amp;</span>l_domain<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"L0"</span><span class="op">,</span> <span class="op">&amp;</span>l_domain<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"tmax"</span><span class="op">,</span> <span class="op">&amp;</span>tmax<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"We"</span><span class="op">,</span> <span class="op">&amp;</span>We<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"Ohs"</span><span class="op">,</span> <span class="op">&amp;</span>Ohs<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"Oha"</span><span class="op">,</span> <span class="op">&amp;</span>Oha<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"De"</span><span class="op">,</span> <span class="op">&amp;</span>De<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">{</span><span class="st">"Ec"</span><span class="op">,</span> <span class="op">&amp;</span>Ec<span class="op">,</span> PARAM_KIND_DOUBLE<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">}</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">};</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">return</span> parseCaseParams<span class="op">(</span>params_file<span class="op">,</span> params<span class="op">,</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                         <span class="kw">sizeof</span><span class="op">(</span>params<span class="op">)/</span><span class="kw">sizeof</span><span class="op">(</span>params<span class="op">[</span><span class="dv">0</span><span class="op">]));</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="main">main()</h3>
+<p>Sets domain parameters, material properties, and launches the
+run.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  DT <span class="op">=</span> <span class="fl">1e-5</span><span class="op">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Values taken from the terminal</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  max_level <span class="op">=</span> <span class="dv">8</span><span class="op">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  l_domain <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  tmax <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  We <span class="op">=</span> <span class="fl">5.0</span><span class="op">;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  Ohs <span class="op">=</span> <span class="fl">1e-2</span><span class="op">;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  Oha <span class="op">=</span> <span class="fl">1e-2</span> <span class="op">*</span> Ohs<span class="op">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  De <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  Ec <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Usage: </span><span class="sc">%s</span><span class="st"> [params_file]</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">==</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>loadInputParams<span class="op">(</span>argv<span class="op">[</span><span class="dv">1</span><span class="op">]))</span> <span class="op">{</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Error: failed to load params from '</span><span class="sc">%s</span><span class="st">'</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            argv<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  L0 <span class="op">=</span> l_domain<span class="op">;</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  init_grid <span class="op">(</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> <span class="dv">4</span><span class="op">);</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Create a folder named intermediate where all the simulation</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// snapshots are stored.</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">char</span> comm<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  sprintf <span class="op">(</span>comm<span class="op">,</span> <span class="st">"mkdir -p intermediate"</span><span class="op">);</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  system<span class="op">(</span>comm<span class="op">);</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Name of the restart file. See writingFiles event.</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  sprintf <span class="op">(</span>dump_file<span class="op">,</span> <span class="st">"restart"</span><span class="op">);</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  rho1 <span class="op">=</span> <span class="fl">1.</span><span class="op">,</span> rho2 <span class="op">=</span> <span class="fl">1e-3</span><span class="op">;</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mu1 <span class="op">=</span> Ohs<span class="op">/</span>sqrt<span class="op">(</span>We<span class="op">),</span> mu2 <span class="op">=</span> Oha<span class="op">/</span>sqrt<span class="op">(</span>We<span class="op">);</span></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  G1 <span class="op">=</span> Ec<span class="op">/</span>We<span class="op">,</span> G2 <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  lambda1 <span class="op">=</span> De<span class="op">*</span>sqrt<span class="op">(</span>We<span class="op">),</span> lambda2 <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  tau01 <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> tau02 <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  f<span class="op">.</span>sigma <span class="op">=</span> <span class="fl">1.0</span><span class="op">/</span>We<span class="op">;</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  run<span class="op">();</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event init <span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(!</span>restore <span class="op">(</span>file <span class="op">=</span> dump_file<span class="op">)){</span></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>   refine<span class="op">(</span>R2<span class="op">(</span>x<span class="op">,</span>y<span class="op">,</span>z<span class="op">)</span> <span class="op">&lt;</span> <span class="op">(</span><span class="fl">1.1</span><span class="op">)</span> <span class="op">&amp;&amp;</span> R2<span class="op">(</span>x<span class="op">,</span>y<span class="op">,</span>z<span class="op">)</span> <span class="op">&gt;</span> <span class="op">(</span><span class="fl">0.9</span><span class="op">)</span></span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>          <span class="op">&amp;&amp;</span> level <span class="op">&lt;</span> max_level<span class="op">);</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>   fraction <span class="op">(</span>f<span class="op">,</span> <span class="op">(</span><span class="dv">1</span><span class="op">-</span>R2<span class="op">(</span>x<span class="op">,</span>y<span class="op">,</span>z<span class="op">)));</span></span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>   foreach<span class="op">(){</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    u<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span>f<span class="op">[]*</span><span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">[]</span> <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>f<span class="op">[];</span></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>   <span class="op">}</span></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="adaptive-mesh-refinement">Adaptive Mesh Refinement</h2>
+<p>Refines based on interface, curvature, and velocity errors.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event adapt<span class="op">(</span>i<span class="op">++){</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  scalar KAPPA<span class="op">[],</span> trA<span class="op">[];</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  curvature<span class="op">(</span>f<span class="op">,</span> KAPPA<span class="op">);</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#if dimension ==</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  foreach<span class="op">(){</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    trA<span class="op">[]</span> <span class="op">=</span> A11<span class="op">[]+</span>A22<span class="op">[]+</span>A33<span class="op">[];</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  adapt_wavelet <span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">,</span> u<span class="op">.</span>z<span class="op">,</span> KAPPA<span class="op">},</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>fErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> KErr<span class="op">},</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      max_level<span class="op">,</span> <span class="dv">4</span><span class="op">);</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#else</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  adapt_wavelet <span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">,</span> KAPPA<span class="op">},</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>fErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> KErr<span class="op">},</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      max_level<span class="op">,</span> <span class="dv">4</span><span class="op">);</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#endif</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="dumping-snapshots">Dumping Snapshots</h2>
+<p>Writes restart and time-stamped snapshot dumps.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event writingFiles <span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t <span class="op">+=</span> tsnap<span class="op">;</span> t <span class="op">&lt;=</span> tmax<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  p<span class="op">.</span>nodump <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  dump <span class="op">(</span>file <span class="op">=</span> dump_file<span class="op">);</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  sprintf <span class="op">(</span>name_out<span class="op">,</span> <span class="st">"intermediate/snapshot-</span><span class="sc">%5.4f</span><span class="st">"</span><span class="op">,</span> t<span class="op">);</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  dump<span class="op">(</span>file<span class="op">=</span>name_out<span class="op">);</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="ending-simulation">Ending Simulation</h2>
+<p>Prints summary parameters at completion.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event end <span class="op">(</span>t <span class="op">=</span> end<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="st">"Level </span><span class="sc">%d</span><span class="st">, Ohs </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, "</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="st">"De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            max_level<span class="op">,</span> Ohs<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="log-writing">Log Writing</h2>
+<p>Tracks kinetic energy and aborts on blow-up or decay.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event logWriting <span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">double</span> ke <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  foreach <span class="op">(</span>reduction<span class="op">(+:</span>ke<span class="op">)){</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ke <span class="op">+=</span> <span class="op">(</span><span class="dv">2</span><span class="op">*</span>pi<span class="op">*</span>y<span class="op">)*(</span><span class="fl">0.5</span><span class="op">*</span>rho<span class="op">(</span>f<span class="op">[])*(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])</span> <span class="op">+</span> sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[])))*</span>sq<span class="op">(</span>Delta<span class="op">);</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">static</span> <span class="dt">FILE</span> <span class="op">*</span> fp<span class="op">;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> mode <span class="op">=</span> <span class="op">(</span>i <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">?</span> <span class="st">"w"</span> <span class="op">:</span> <span class="st">"a"</span><span class="op">;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fp <span class="op">=</span> fopen<span class="op">(</span>logFile<span class="op">,</span> mode<span class="op">);</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>fp <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Error opening log file '</span><span class="sc">%s</span><span class="st">': </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              logFile<span class="op">,</span> strerror<span class="op">(</span>errno<span class="op">));</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>i <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf<span class="op">(</span>ferr<span class="op">,</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              <span class="st">"Level </span><span class="sc">%d</span><span class="st">, Ohs </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, "</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              <span class="st">"De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              max_level<span class="op">,</span> Ohs<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"i dt t ke</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf<span class="op">(</span>fp<span class="op">,</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              <span class="st">"Level </span><span class="sc">%d</span><span class="st">, Ohs </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, "</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              <span class="st">"De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              max_level<span class="op">,</span> Ohs<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"i dt t ke rM</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fflush<span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fclose<span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  assert<span class="op">(</span>ke <span class="op">&gt;</span> <span class="op">-</span><span class="fl">1e-10</span><span class="op">);</span></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>i <span class="op">&gt;</span> <span class="fl">1e1</span> <span class="op">&amp;&amp;</span> pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>ke <span class="op">&gt;</span> <span class="fl">1e2</span> <span class="op">||</span> ke <span class="op">&lt;</span> <span class="fl">1e-8</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> message <span class="op">=</span> <span class="op">(</span>ke <span class="op">&gt;</span> <span class="fl">1e2</span><span class="op">)</span> <span class="op">?</span></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"The kinetic energy blew up. Stopping simulation</span><span class="sc">\n</span><span class="st">"</span> <span class="op">:</span></span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"kinetic energy too small now! Stopping!</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> message<span class="op">);</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      dump<span class="op">(</span>file<span class="op">=</span>dump_file<span class="op">);</span></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fp <span class="op">=</span> fopen<span class="op">(</span><span class="st">"log"</span><span class="op">,</span> <span class="st">"a"</span><span class="op">);</span></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="cf">if</span> <span class="op">(</span>fp <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Error opening log file 'log': </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                strerror<span class="op">(</span>errno<span class="op">));</span></span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="op">}</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> message<span class="op">);</span></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fflush<span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fclose<span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+
             </div>
         </main>
 

@@ -59,20 +59,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -82,13 +82,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -96,7 +96,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -105,36 +105,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -147,7 +147,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -156,12 +156,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -172,7 +172,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>postProcess/getData-elastic-scalar2D.c | MultiRheoFlow</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -182,19 +182,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -258,7 +258,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -266,21 +266,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -307,11 +307,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -332,7 +332,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -340,6 +340,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -423,198 +424,260 @@ window.baseDomain = "https://comphy-lab.org/MultiRheoFlow";
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">postProcess/getData-elastic-scalar2D.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/MultiRheoFlow/raw/main/postProcess/getData-elastic-scalar2D.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="snapshot-data-extractor-elastic-scalar-2d">Snapshot Data
+Extractor (Elastic Scalar 2D)</h1>
+<p>Extracts scalar diagnostics from Basilisk snapshots for
+viscoelastic/multiphase cases. Computes deformation-rate invariants,
+velocity magnitude, and conformation-trace deviations.</p>
+<p>Accepts both layout families used by this repository:</p>
+<ul>
+<li>Scalar 2D/axi: <code>A11</code>, <code>A12</code>, <code>A22</code>,
+and hoop <code>AThTh</code></li>
+<li>Vanilla tensor 2D/axi: <code>conform_p.x.x</code>,
+<code>conform_p.y.x</code>, <code>conform_p.y.y</code>, and hoop
+<code>conform_qq</code></li>
+</ul>
+<h2 id="usage">Usage</h2>
+<div class="code-block-container"><pre><code>./getData-elastic-scalar2D dump [xmin ymin xmax ymax ny]</code></pre></div>
+<p>With only <code>dump</code>, the restored origin and box size are
+used and <code>ny</code> defaults to 128. <code>VideoAxi.py</code>
+always passes the five bound arguments.</p>
+<h2 id="diagnostics">Diagnostics</h2>
+<ul>
+<li>Deformation-rate invariant <code>D2c</code> (log10-scaled)</li>
+<li>Velocity magnitude <code>vel</code></li>
+<li>Conformation trace deviation <code>trA</code> (log10-scaled)</li>
+</ul>
+<h2 id="author">Author</h2>
+<p>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org) CoMPhy Lab</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/utils.h" title="Link to Basilisk source for utils.h" rel="noopener noreferrer"><span class="im">"utils.h"</span></a></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/output.h" title="Link to Basilisk source for output.h" rel="noopener noreferrer"><span class="im">"output.h"</span></a><span class="pp"></span></span></code></pre></div></div>
+<h2 id="globals">Globals</h2>
+<ul>
+<li><code>f[]</code>: Volume fraction field</li>
+<li><code>u[]</code>: Velocity components</li>
+<li><code>D2c[]</code>: Log10 of second invariant of deformation rate
+tensor</li>
+<li><code>vel[]</code>: Velocity magnitude</li>
+<li><code>trA[]</code>: Log10 of conformation-trace deviation</li>
+<li><code>filename[512]</code>: Snapshot filename</li>
+<li><code>nx</code>, <code>ny</code>: Output grid resolution</li>
+<li><code>xmin</code>, <code>ymin</code>, <code>xmax</code>,
+<code>ymax</code>: Domain bounds</li>
+<li><code>Deltax</code>, <code>Deltay</code>: Output grid spacing</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>scalar f<span class="op">[];</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>vector u<span class="op">[];</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">char</span> filename<span class="op">[</span><span class="dv">512</span><span class="op">];</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> nx<span class="op">,</span> ny<span class="op">,</span> len<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> xmin<span class="op">,</span> ymin<span class="op">,</span> xmax<span class="op">,</span> ymax<span class="op">,</span> Deltax<span class="op">,</span> Deltay<span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>scalar D2c<span class="op">[],</span> vel<span class="op">[],</span> trA<span class="op">[];</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>scalar <span class="op">*</span> list <span class="op">=</span> NULL<span class="op">;</span></span></code></pre></div></div>
+<h3 id="read_double-read_positive_int">read_double(),
+read_positive_int()</h3>
+<p>Strict token conversion for the optional bound arguments.
+<code>ny</code> is capped below <code>INT_MAX</code> so
+<code>ny + 1</code> is a valid matrix height.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="dt">int</span> read_double <span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span> s<span class="op">,</span> <span class="dt">double</span> <span class="op">*</span> v<span class="op">)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">char</span> <span class="op">*</span> end<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">*</span>v <span class="op">=</span> strtod <span class="op">(</span>s<span class="op">,</span> <span class="op">&amp;</span>end<span class="op">);</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">return</span> end <span class="op">!=</span> s <span class="op">&amp;&amp;</span> <span class="op">*</span>end <span class="op">==</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span> <span class="op">&amp;&amp;</span> isfinite <span class="op">(*</span>v<span class="op">);</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="dt">int</span> read_positive_int <span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span> s<span class="op">,</span> <span class="dt">int</span> <span class="op">*</span> v<span class="op">)</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">char</span> <span class="op">*</span> end<span class="op">;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">long</span> n <span class="op">=</span> strtol <span class="op">(</span>s<span class="op">,</span> <span class="op">&amp;</span>end<span class="op">,</span> <span class="dv">10</span><span class="op">);</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>end <span class="op">==</span> s <span class="op">||</span> <span class="op">*</span>end <span class="op">!=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span> <span class="op">||</span> n <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> n <span class="op">&gt;=</span> INT_MAX<span class="op">)</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">*</span>v <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> n<span class="op">;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="main">main()</h3>
+<p>Extracts fields, computes diagnostics, and writes interpolated
+samples to <code>stderr</code> (the stream <code>VideoAxi.py</code>
+reads).</p>
+<h4 id="args">Args</h4>
+<ul>
+<li><code>arguments[1]</code>: Snapshot filename.</li>
+<li><code>arguments[2]</code>: <code>xmin</code> (optional with the rest
+of the bound set).</li>
+<li><code>arguments[3]</code>: <code>ymin</code>.</li>
+<li><code>arguments[4]</code>: <code>xmax</code>.</li>
+<li><code>arguments[5]</code>: <code>ymax</code>.</li>
+<li><code>arguments[6]</code>: <code>ny</code> (points in y).</li>
+</ul>
+<h4 id="details">Details</h4>
+<p><code>restore(..., list = all)</code> creates dump-only fields so
+vanilla tensor dumps are visible to <code>lookup_field</code>.
+Conformation components are <strong>not</strong> pre-declared: an empty
+<code>A11[]</code> would otherwise mask a dump that stores
+<code>conform_p</code> instead.</p>
+<p>Deformation-rate components (finite differences): -
+<code>D11 = du_y/dy</code> - <code>D22 = u_y/y</code> (<code>D11</code>
+on the axis, by regularity) - <code>D33 = du_x/dx</code> -
+<code>D13 = 0.5 * (du_y/dx + du_x/dy)</code></p>
+<p>Second invariant:</p>
+<div class="code-block-container"><pre><code>$$ D2 = D11^2 + D22^2 + D33^2 + 2 * D13^2 $$</code></pre></div>
+<p>Log scaling:</p>
+<div class="code-block-container"><pre><code>log10(value) if value &gt; 0, else -10</code></pre></div>
+<h4 id="returns">Returns</h4>
+<ul>
+<li><code>0</code> on success, <code>1</code> on usage, restore, or
+layout errors.</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> main <span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">!=</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> argc <span class="op">!=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf <span class="op">(</span>fout<span class="op">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>         <span class="st">"usage: </span><span class="sc">%s</span><span class="st"> dump [xmin ymin xmax ymax ny]</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>         arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">int</span> npath <span class="op">=</span> snprintf <span class="op">(</span>filename<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>filename<span class="op">),</span> <span class="st">"</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>npath <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> npath <span class="op">&gt;=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> <span class="kw">sizeof</span><span class="op">(</span>filename<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: snapshot path too long</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> D2c<span class="op">);</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> vel<span class="op">);</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> trA<span class="op">);</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(!</span>restore <span class="op">(</span>file <span class="op">=</span> filename<span class="op">,</span> list <span class="op">=</span> all<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: could not restore '</span><span class="sc">%s</span><span class="st">'</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">],</span> filename<span class="op">);</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">==</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(!</span>read_double <span class="op">(</span>arguments<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="op">&amp;</span>xmin<span class="op">)</span> <span class="op">||</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">!</span>read_double <span class="op">(</span>arguments<span class="op">[</span><span class="dv">3</span><span class="op">],</span> <span class="op">&amp;</span>ymin<span class="op">)</span> <span class="op">||</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">!</span>read_double <span class="op">(</span>arguments<span class="op">[</span><span class="dv">4</span><span class="op">],</span> <span class="op">&amp;</span>xmax<span class="op">)</span> <span class="op">||</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">!</span>read_double <span class="op">(</span>arguments<span class="op">[</span><span class="dv">5</span><span class="op">],</span> <span class="op">&amp;</span>ymax<span class="op">)</span> <span class="op">||</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">!</span>read_positive_int <span class="op">(</span>arguments<span class="op">[</span><span class="dv">6</span><span class="op">],</span> <span class="op">&amp;</span>ny<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: invalid xmin ymin xmax ymax ny</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    xmin <span class="op">=</span> X0<span class="op">;</span> ymin <span class="op">=</span> Y0<span class="op">;</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    xmax <span class="op">=</span> X0 <span class="op">+</span> L0<span class="op">;</span> ymax <span class="op">=</span> Y0 <span class="op">+</span> L0<span class="op">;</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ny <span class="op">=</span> <span class="dv">128</span><span class="op">;</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>ny <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> xmax <span class="op">&lt;=</span> xmin <span class="op">||</span> ymax <span class="op">&lt;=</span> ymin<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: invalid output grid bounds or ny</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  scalar A11 <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"A11"</span><span class="op">);</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  scalar A22 <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"A22"</span><span class="op">);</span></span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  scalar Aqq <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"AThTh"</span><span class="op">);</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>A11<span class="op">.</span>i <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> A22<span class="op">.</span>i <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    A11 <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"conform_p.x.x"</span><span class="op">);</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    A22 <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"conform_p.y.y"</span><span class="op">);</span></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    Aqq <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"conform_qq"</span><span class="op">);</span></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>A11<span class="op">.</span>i <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> A22<span class="op">.</span>i <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf <span class="op">(</span>fout<span class="op">,</span></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>         <span class="st">"</span><span class="sc">%s</span><span class="st">: dump '</span><span class="sc">%s</span><span class="st">' has neither A11/A22 nor conform_p</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>         arguments<span class="op">[</span><span class="dv">0</span><span class="op">],</span> filename<span class="op">);</span></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span></code></pre></div></div>
+<h3 id="field-processing-loop">Field Processing Loop</h3>
+<p>Computes deformation-rate invariants, velocity magnitude, and
+conformation-trace diagnostics at each cell.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> D11 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">);</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">/* On the axis, u_r/r -&gt; du_r/dr by regularity. */</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> D22 <span class="op">=</span> <span class="op">(</span>fabs<span class="op">(</span>y<span class="op">)</span> <span class="op">&gt;</span> <span class="fl">1e-30</span><span class="op">)</span> <span class="op">?</span> u<span class="op">.</span>y<span class="op">[]/</span>y <span class="op">:</span> D11<span class="op">;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> D33 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>x<span class="op">[</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[-</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">);</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> D13 <span class="op">=</span> <span class="fl">0.5</span><span class="op">*((</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[-</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">+</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">));</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> D2 <span class="op">=</span> <span class="op">(</span>sq<span class="op">(</span>D11<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D22<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D33<span class="op">)</span> <span class="op">+</span> <span class="fl">2.0</span><span class="op">*</span>sq<span class="op">(</span>D13<span class="op">));</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    D2c<span class="op">[]</span> <span class="op">=</span> f<span class="op">[]*</span>D2<span class="op">;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>D2c<span class="op">[]</span> <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      D2c<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>D2c<span class="op">[])/</span>log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    else</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      D2c<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    vel<span class="op">[]</span> <span class="op">=</span> sqrt <span class="op">(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])</span> <span class="op">+</span> sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[]));</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> tr<span class="op">;</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>Aqq<span class="op">.</span>i <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      tr <span class="op">=</span> <span class="op">(</span>A11<span class="op">[]</span> <span class="op">+</span> A22<span class="op">[]</span> <span class="op">+</span> Aqq<span class="op">[])/</span><span class="fl">3.0</span> <span class="op">-</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    else</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      tr <span class="op">=</span> <span class="op">(</span>A11<span class="op">[]</span> <span class="op">+</span> A22<span class="op">[])/</span><span class="fl">2.0</span> <span class="op">-</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>tr <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      trA<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>tr<span class="op">)/</span>log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    else</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      trA<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span></code></pre></div></div>
+<h3 id="grid-setup">Grid Setup</h3>
+<p>Creates a uniform sampling grid. The x-resolution follows the aspect
+ratio implied by <code>ny</code>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">FILE</span> <span class="op">*</span> fp <span class="op">=</span> ferr<span class="op">;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  Deltay <span class="op">=</span> <span class="op">(</span>ymax <span class="op">-</span> ymin<span class="op">)/</span>ny<span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">double</span> nx_d <span class="op">=</span> <span class="op">(</span>xmax <span class="op">-</span> xmin<span class="op">)/</span>Deltay<span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(!(</span>Deltay <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span>isfinite<span class="op">(</span>nx_d<span class="op">)</span> <span class="op">||</span> nx_d <span class="op">&gt;</span> INT_MAX<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: invalid output grid bounds or ny</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  nx <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> nx_d<span class="op">;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>nx <span class="op">&lt;</span> <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    nx <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  Deltax <span class="op">=</span> <span class="op">(</span>xmax <span class="op">-</span> xmin<span class="op">)/</span>nx<span class="op">;</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  len <span class="op">=</span> list_len <span class="op">(</span>list<span class="op">);</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">double</span> <span class="op">**</span> field <span class="op">=</span> <span class="op">(</span><span class="dt">double</span> <span class="op">**)</span> matrix_new <span class="op">(</span>nx<span class="op">,</span> ny <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> len<span class="op">*</span><span class="kw">sizeof</span><span class="op">(</span><span class="dt">double</span><span class="op">));</span></span></code></pre></div></div>
+<h3 id="field-interpolation">Field Interpolation</h3>
+<p>Interpolates fields on the uniform sampling grid for output.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> x <span class="op">=</span> Deltax<span class="op">*(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> xmin<span class="op">;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="dt">double</span> y <span class="op">=</span> Deltay<span class="op">*(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> ymin<span class="op">;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="cf">for</span> <span class="op">(</span>scalar s in list<span class="op">)</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    field<span class="op">[</span>i<span class="op">][</span>len<span class="op">*</span>j <span class="op">+</span> k<span class="op">++]</span> <span class="op">=</span> interpolate <span class="op">(</span>s<span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span></code></pre></div></div>
+<h3 id="data-output">Data Output</h3>
+<p>Writes ASCII rows with <code>x y</code> followed by fields in
+<code>list</code> order.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> x <span class="op">=</span> Deltax<span class="op">*(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> xmin<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="dt">double</span> y <span class="op">=</span> Deltay<span class="op">*(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> ymin<span class="op">;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st">"</span><span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      <span class="cf">for</span> <span class="op">(</span>scalar s in list<span class="op">)</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">" </span><span class="sc">%g</span><span class="st">"</span><span class="op">,</span> field<span class="op">[</span>i<span class="op">][</span>len<span class="op">*</span>j <span class="op">+</span> k<span class="op">++]);</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>      fputc <span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">,</span> fp<span class="op">);</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fflush <span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fclose <span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  matrix_free <span class="op">(</span>field<span class="op">);</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
 
-                <h1
-                id="snapshot-data-extractor-elastic-scalar-2d">Snapshot
-                Data Extractor (Elastic Scalar 2D)</h1>
-                <p>Extracts scalar diagnostics from Basilisk snapshots
-                for viscoelastic/multiphase cases. Computes
-                deformation-rate invariants, velocity magnitude, and
-                conformation-trace deviations.</p>
-                <h2 id="diagnostics">Diagnostics</h2>
-                <ul>
-                <li>Deformation-rate invariant <code>D2c</code>
-                (log10-scaled)</li>
-                <li>Velocity magnitude <code>vel</code></li>
-                <li>Conformation trace deviation <code>trA</code>
-                (log10-scaled)</li>
-                </ul>
-                <h2 id="author">Author</h2>
-                <p>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org) CoMPhy
-                Lab</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/utils.h" title="Link to Basilisk source for utils.h"><span class="im">"utils.h"</span></a></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/output.h" title="Link to Basilisk source for output.h"><span class="im">"output.h"</span></a><span class="pp"></span></span></code></pre></div></div>
-                <h2 id="globals">Globals</h2>
-                <ul>
-                <li><code>f[]</code>: Volume fraction field</li>
-                <li><code>u[]</code>: Velocity components</li>
-                <li><code>A11[]</code>, <code>A12[]</code>,
-                <code>A22[]</code>: In-plane conformation
-                components</li>
-                <li><code>conform_qq[]</code>: Out-of-plane conformation
-                component</li>
-                <li><code>D2c[]</code>: Log10 of second invariant of
-                deformation rate tensor</li>
-                <li><code>vel[]</code>: Velocity magnitude</li>
-                <li><code>trA[]</code>: Log10 of conformation-trace
-                deviation</li>
-                <li><code>filename[80]</code>: Snapshot filename</li>
-                <li><code>nx</code>, <code>ny</code>: Output grid
-                resolution</li>
-                <li><code>xmin</code>, <code>ymin</code>,
-                <code>xmax</code>, <code>ymax</code>: Domain bounds</li>
-                <li><code>Deltax</code>, <code>Deltay</code>: Output
-                grid spacing</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>scalar f<span class="op">[];</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>vector u<span class="op">[];</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>scalar A11<span class="op">[],</span> A12<span class="op">[],</span> A22<span class="op">[];</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>scalar conform_qq<span class="op">[];</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> filename<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> nx<span class="op">,</span> ny<span class="op">,</span> len<span class="op">;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> xmin<span class="op">,</span> ymin<span class="op">,</span> xmax<span class="op">,</span> ymax<span class="op">,</span> Deltax<span class="op">,</span> Deltay<span class="op">;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>scalar D2c<span class="op">[],</span> vel<span class="op">[],</span> trA<span class="op">[];</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>scalar <span class="op">*</span> list <span class="op">=</span> NULL<span class="op">;</span></span></code></pre></div></div>
-                <h3 id="main">main()</h3>
-                <p>Extracts fields, computes diagnostics, and writes
-                interpolated samples.</p>
-                <h4 id="args">Args</h4>
-                <ul>
-                <li><code>a</code>: Number of command line
-                arguments.</li>
-                <li><code>arguments[1]</code>: Snapshot filename.</li>
-                <li><code>arguments[2]</code>: <code>xmin</code>.</li>
-                <li><code>arguments[3]</code>: <code>ymin</code>.</li>
-                <li><code>arguments[4]</code>: <code>xmax</code>.</li>
-                <li><code>arguments[5]</code>: <code>ymax</code>.</li>
-                <li><code>arguments[6]</code>: <code>ny</code> (points
-                in y).</li>
-                </ul>
-                <h4 id="details">Details</h4>
-                <p>Deformation-rate components (finite differences): -
-                <code>D11 = du_y/dy</code> - <code>D22 = u_y/y</code> -
-                <code>D33 = du_x/dx</code> -
-                <code>D13 = 0.5 * (du_y/dx + du_x/dy)</code></p>
-                <p>Second invariant:</p>
-                <div class="code-block-container"><pre><code>$$ D2 = D11^2 + D22^2 + D33^2 + 2 * D13^2 $$</code></pre></div>
-                <p>Log scaling:</p>
-                <div class="code-block-container"><pre><code>log10(value) if value &gt; 0, else -10</code></pre></div>
-                <h4 id="returns">Returns</h4>
-                <ul>
-                <li><code>0</code> on success.</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Parse command line arguments</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  sprintf <span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;%s&quot;</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  xmin <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">2</span><span class="op">]);</span> ymin <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">3</span><span class="op">]);</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  xmax <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">4</span><span class="op">]);</span> ymax <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">5</span><span class="op">]);</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  ny <span class="op">=</span> atoi<span class="op">(</span>arguments<span class="op">[</span><span class="dv">6</span><span class="op">]);</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Build output field list</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> D2c<span class="op">);</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> vel<span class="op">);</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> trA<span class="op">);</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Load simulation snapshot</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  restore <span class="op">(</span>file <span class="op">=</span> filename<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="field-processing-loop">Field Processing
-                Loop</h3>
-                <p>Computes deformation-rate invariants, velocity
-                magnitude, and conformation-trace diagnostics at each
-                cell.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Compute deformation rate tensor components</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> D11 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">);</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> D22 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[]/</span>y<span class="op">);</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> D33 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>x<span class="op">[</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[-</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">);</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> D13 <span class="op">=</span> <span class="fl">0.5</span><span class="op">*(</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[-</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">+</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">)</span> <span class="op">);</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Calculate second invariant</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> D2 <span class="op">=</span> <span class="op">(</span>sq<span class="op">(</span>D11<span class="op">)+</span>sq<span class="op">(</span>D22<span class="op">)+</span>sq<span class="op">(</span>D33<span class="op">)+</span><span class="fl">2.0</span><span class="op">*</span>sq<span class="op">(</span>D13<span class="op">));</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    D2c<span class="op">[]</span> <span class="op">=</span> f<span class="op">[]*</span>D2<span class="op">;</span>  <span class="co">// Mask with volume fraction</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Apply logarithmic scaling for deformation rate</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>D2c<span class="op">[]</span> <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">){</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>      D2c<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>D2c<span class="op">[])/</span>log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>      D2c<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Compute velocity magnitude</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    vel<span class="op">[]</span> <span class="op">=</span> sqrt<span class="op">(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])+</span>sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[]));</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Compute polymer conformation trace deviation</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    trA<span class="op">[]</span> <span class="op">=</span> <span class="op">(</span>A11<span class="op">[]</span> <span class="op">+</span> A22<span class="op">[]</span> <span class="op">+</span> conform_qq<span class="op">[])/</span><span class="fl">3.0</span> <span class="op">-</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>trA<span class="op">[]</span> <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">){</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>      trA<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>trA<span class="op">[])/</span>log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>      trA<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span></code></pre></div></div>
-                <h3 id="grid-setup">Grid Setup</h3>
-                <p>Creates a uniform sampling grid. The x-resolution
-                follows the aspect ratio implied by <code>ny</code>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>  <span class="dt">FILE</span> <span class="op">*</span> fp <span class="op">=</span> ferr<span class="op">;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  Deltay <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)((</span>ymax<span class="op">-</span>ymin<span class="op">)/(</span>ny<span class="op">));</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  nx <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)((</span>xmax <span class="op">-</span> xmin<span class="op">)/</span>Deltay<span class="op">);</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  Deltax <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)((</span>xmax<span class="op">-</span>xmin<span class="op">)/(</span>nx<span class="op">));</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  len <span class="op">=</span> list_len<span class="op">(</span>list<span class="op">);</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Allocate memory for extracted field data</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">double</span> <span class="op">**</span> field <span class="op">=</span> <span class="op">(</span><span class="dt">double</span> <span class="op">**)</span> matrix_new <span class="op">(</span>nx<span class="op">,</span> ny<span class="op">+</span><span class="dv">1</span><span class="op">,</span> len<span class="op">*</span><span class="kw">sizeof</span><span class="op">(</span><span class="dt">double</span><span class="op">));</span></span></code></pre></div></div>
-                <h3 id="field-interpolation">Field Interpolation</h3>
-                <p>Interpolates fields on the uniform sampling grid for
-                output.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> x <span class="op">=</span> Deltax<span class="op">*(</span>i<span class="op">+</span><span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> xmin<span class="op">;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">double</span> y <span class="op">=</span> Deltay<span class="op">*(</span>j<span class="op">+</span><span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> ymin<span class="op">;</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span> <span class="op">(</span>scalar s in list<span class="op">){</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        field<span class="op">[</span>i<span class="op">][</span>len<span class="op">*</span>j <span class="op">+</span> k<span class="op">++]</span> <span class="op">=</span> interpolate <span class="op">(</span>s<span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span></code></pre></div></div>
-                <h3 id="data-output">Data Output</h3>
-                <p>Writes ASCII rows with <code>x y</code> followed by
-                fields in <code>list</code> order.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> x <span class="op">=</span> Deltax<span class="op">*(</span>i<span class="op">+</span><span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> xmin<span class="op">;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">double</span> y <span class="op">=</span> Deltay<span class="op">*(</span>j<span class="op">+</span><span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> ymin<span class="op">;</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>      fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;%g %g&quot;</span><span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span> <span class="op">(</span>scalar s in list<span class="op">){</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot; %g&quot;</span><span class="op">,</span> field<span class="op">[</span>i<span class="op">][</span>len<span class="op">*</span>j <span class="op">+</span> k<span class="op">++]);</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>      fputc <span class="op">(</span><span class="ch">&#39;\n&#39;</span><span class="op">,</span> fp<span class="op">);</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Cleanup</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  fflush <span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  fclose <span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  matrix_free <span class="op">(</span>field<span class="op">);</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
             </div>
         </main>
 

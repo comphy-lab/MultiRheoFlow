@@ -59,20 +59,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -82,13 +82,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -96,7 +96,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -105,36 +105,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -147,7 +147,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -156,12 +156,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -172,7 +172,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>src-local/eigen_decomposition.h | MultiRheoFlow</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -182,19 +182,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -258,7 +258,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -266,21 +266,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -307,11 +307,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -332,7 +332,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -340,6 +340,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -423,190 +424,182 @@ window.baseDomain = "https://comphy-lab.org/MultiRheoFlow";
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">src-local/eigen_decomposition.h</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/MultiRheoFlow/raw/main/src-local/eigen_decomposition.h" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
+                
                 <h1 id="symmetric-3x3-eigen-decomposition">Symmetric 3x3
-                Eigen-Decomposition</h1>
-                <p>Householder tridiagonalization and QL iteration for
-                symmetric 3x3 matrices.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define SQUARE(x) ((x)*(x))</span></span></code></pre></div></div>
-                <h3
-                id="tridiagonalize_symmetric_3x3">tridiagonalize_symmetric_3x3()</h3>
-                <p>Reduces a symmetric 3x3 matrix to tridiagonal form
-                using the Householder method.</p>
-                <h4 id="parameters">Parameters</h4>
-                <ul>
-                <li><code>matrix</code>: Input symmetric matrix.</li>
-                <li><code>eigenvectors</code>: Orthogonal Householder
-                vectors.</li>
-                <li><code>diagonal</code>: Diagonal entries of the
-                tridiagonal matrix.</li>
-                <li><code>subdiagonal</code>: Subdiagonal entries of the
-                tridiagonal matrix.</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> tridiagonalize_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                                         <span class="dt">double</span> diagonal<span class="op">[</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> subdiagonal<span class="op">[</span><span class="dv">2</span><span class="op">])</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">int</span> size <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> householder_vector<span class="op">[</span>size<span class="op">],</span> temp_vector<span class="op">[</span>size<span class="op">];</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> omega<span class="op">,</span> scale<span class="op">,</span> sigma<span class="op">,</span> tau<span class="op">;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Initialize eigenvectors to the identity matrix</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        eigenvectors<span class="op">[</span>i<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> i<span class="op">;</span> j<span class="op">++)</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>            eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> eigenvectors<span class="op">[</span>j<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Compute the first Householder reflection</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    scale <span class="op">=</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">])</span> <span class="op">+</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">]);</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">?</span> <span class="op">-</span>sqrt<span class="op">(</span>scale<span class="op">)</span> <span class="op">:</span> sqrt<span class="op">(</span>scale<span class="op">);</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    subdiagonal<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> sigma<span class="op">;</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    tau <span class="op">=</span> sigma <span class="op">*</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">];</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> sigma<span class="op">;</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    omega <span class="op">=</span> scale <span class="op">-</span> tau<span class="op">;</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>omega <span class="op">&gt;</span> <span class="fl">0.0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        omega <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> omega<span class="op">;</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        sigma <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>            tau <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span>i<span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">+</span> matrix<span class="op">[</span>i<span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>            temp_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> omega <span class="op">*</span> tau<span class="op">;</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>            sigma <span class="op">+=</span> householder_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">*</span> tau<span class="op">;</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        sigma <span class="op">*=</span> <span class="fl">0.5</span> <span class="op">*</span> SQUARE<span class="op">(</span>omega<span class="op">);</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>            temp_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">-=</span> sigma <span class="op">*</span> householder_vector<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        diagonal<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">0</span><span class="op">];</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        diagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">2.0</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>        diagonal<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">2</span><span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> <span class="fl">2.0</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;</span> size<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>            tau <span class="op">=</span> omega <span class="op">*</span> householder_vector<span class="op">[</span>j<span class="op">];</span></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>                eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">-=</span> tau <span class="op">*</span> householder_vector<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>        subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> temp_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>            diagonal<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span>i<span class="op">][</span>i<span class="op">];</span></span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>        subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="compute_eigensystem_symmetric_3x3">compute_eigensystem_symmetric_3x3()</h3>
-                <p>Computes eigenvalues and eigenvectors of a symmetric
-                3x3 matrix using the QL algorithm with implicit
-                shifts.</p>
-                <h4 id="parameters-1">Parameters</h4>
-                <ul>
-                <li><code>matrix</code>: Input symmetric matrix.</li>
-                <li><code>eigenvectors</code>: Eigenvector matrix
-                (column-wise).</li>
-                <li><code>eigenvalues</code>: Output eigenvalues.</li>
-                </ul>
-                <h4 id="returns">Returns</h4>
-                <ul>
-                <li><code>0</code> on success.</li>
-                <li><code>-1</code> if the iteration fails to
-                converge.</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> compute_eigensystem_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvalues<span class="op">[</span><span class="dv">3</span><span class="op">])</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">int</span> size <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">int</span> max_iterations <span class="op">=</span> <span class="dv">30</span><span class="op">;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> subdiagonal<span class="op">[</span><span class="dv">3</span><span class="op">];</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> g<span class="op">,</span> r<span class="op">,</span> p<span class="op">,</span> f<span class="op">,</span> b<span class="op">,</span> s<span class="op">,</span> c<span class="op">,</span> t<span class="op">;</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> iteration_count<span class="op">;</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> m<span class="op">;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Check for diagonal matrix with unit entries</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">&amp;&amp;</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">&amp;&amp;</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> size<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>i <span class="op">==</span> j<span class="op">)</span> <span class="op">?</span> <span class="fl">1.0</span> <span class="op">:</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>            eigenvalues<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span>i<span class="op">][</span>i<span class="op">];</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    tridiagonalize_symmetric_3x3<span class="op">(</span>matrix<span class="op">,</span> eigenvectors<span class="op">,</span> eigenvalues<span class="op">,</span> subdiagonal<span class="op">);</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> l <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> l <span class="op">&lt;</span> size <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> l<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        iteration_count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span>m <span class="op">=</span> l<span class="op">;</span> m <span class="op">&lt;=</span> size <span class="op">-</span> <span class="dv">2</span><span class="op">;</span> m<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>                g <span class="op">=</span> fabs<span class="op">(</span>eigenvalues<span class="op">[</span>m<span class="op">])</span> <span class="op">+</span> fabs<span class="op">(</span>eigenvalues<span class="op">[</span>m<span class="op">+</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>subdiagonal<span class="op">[</span>m<span class="op">])</span> <span class="op">+</span> g <span class="op">==</span> g<span class="op">)</span></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>m <span class="op">==</span> l<span class="op">)</span></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>                <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>iteration_count<span class="op">++</span> <span class="op">&gt;=</span> max_iterations<span class="op">)</span></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>            g <span class="op">=</span> <span class="op">(</span>eigenvalues<span class="op">[</span>l<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> eigenvalues<span class="op">[</span>l<span class="op">])</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2.0</span> <span class="op">*</span> subdiagonal<span class="op">[</span>l<span class="op">]);</span></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>            r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>g<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>            g <span class="op">=</span> eigenvalues<span class="op">[</span>m<span class="op">]</span> <span class="op">-</span> eigenvalues<span class="op">[</span>l<span class="op">]</span> <span class="op">+</span> subdiagonal<span class="op">[</span>l<span class="op">]</span> <span class="op">/</span> <span class="op">(</span>g <span class="op">+</span> <span class="op">(</span>g <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> fabs<span class="op">(</span>r<span class="op">)</span> <span class="op">:</span> <span class="op">-</span>fabs<span class="op">(</span>r<span class="op">)));</span></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>            s <span class="op">=</span> c <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>            p <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> m <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&gt;=</span> l<span class="op">;</span> i<span class="op">--)</span> <span class="op">{</span></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>                f <span class="op">=</span> s <span class="op">*</span> subdiagonal<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>                b <span class="op">=</span> c <span class="op">*</span> subdiagonal<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>f<span class="op">)</span> <span class="op">&gt;</span> fabs<span class="op">(</span>g<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>                    c <span class="op">=</span> g <span class="op">/</span> f<span class="op">;</span></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>                    r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>c<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>                    subdiagonal<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> f <span class="op">*</span> r<span class="op">;</span></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>                    c <span class="op">*=</span> <span class="op">(</span>s <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> r<span class="op">);</span></span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>                    s <span class="op">=</span> f <span class="op">/</span> g<span class="op">;</span></span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>                    r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>s<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>                    subdiagonal<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> g <span class="op">*</span> r<span class="op">;</span></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>                    s <span class="op">*=</span> <span class="op">(</span>c <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> r<span class="op">);</span></span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>                g <span class="op">=</span> eigenvalues<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> p<span class="op">;</span></span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>                r <span class="op">=</span> <span class="op">(</span>eigenvalues<span class="op">[</span>i<span class="op">]</span> <span class="op">-</span> g<span class="op">)</span> <span class="op">*</span> s <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> c <span class="op">*</span> b<span class="op">;</span></span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>                p <span class="op">=</span> s <span class="op">*</span> r<span class="op">;</span></span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>                eigenvalues<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> g <span class="op">+</span> p<span class="op">;</span></span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>                g <span class="op">=</span> c <span class="op">*</span> r <span class="op">-</span> b<span class="op">;</span></span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> size<span class="op">;</span> k<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>                    t <span class="op">=</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">+</span><span class="dv">1</span><span class="op">];</span></span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>                    eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> s <span class="op">*</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span> <span class="op">+</span> c <span class="op">*</span> t<span class="op">;</span></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>                    eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span>   <span class="op">=</span> c <span class="op">*</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> s <span class="op">*</span> t<span class="op">;</span></span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>            eigenvalues<span class="op">[</span>l<span class="op">]</span> <span class="op">-=</span> p<span class="op">;</span></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>            subdiagonal<span class="op">[</span>l<span class="op">]</span> <span class="op">=</span> g<span class="op">;</span></span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>            subdiagonal<span class="op">[</span>m<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+Eigen-Decomposition</h1>
+<p>Householder tridiagonalization and QL iteration for symmetric 3x3
+matrices.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define SQUARE</span><span class="op">(</span><span class="pp">x</span><span class="op">)</span><span class="pp"> </span><span class="op">((</span><span class="pp">x</span><span class="op">)*(</span><span class="pp">x</span><span class="op">))</span><span class="pp"></span><span class="dv">7</span><span class="pp"></span><span class="dv">8</span><span class="pp"></span></span></code></pre></div></div>
+<h3 id="tridiagonalize_symmetric_3x3">tridiagonalize_symmetric_3x3()</h3>
+<p>Reduces a symmetric 3x3 matrix to tridiagonal form using the
+Householder method.</p>
+<h4 id="parameters">Parameters</h4>
+<ul>
+<li><code>matrix</code>: Input symmetric matrix.</li>
+<li><code>eigenvectors</code>: Orthogonal Householder vectors.</li>
+<li><code>diagonal</code>: Diagonal entries of the tridiagonal
+matrix.</li>
+<li><code>subdiagonal</code>: Subdiagonal entries of the tridiagonal
+matrix.</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="dt">void</span> tridiagonalize_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                                         <span class="dt">double</span> diagonal<span class="op">[</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> subdiagonal<span class="op">[</span><span class="dv">2</span><span class="op">])</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">const</span> <span class="dt">int</span> size <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> householder_vector<span class="op">[</span>size<span class="op">],</span> temp_vector<span class="op">[</span>size<span class="op">];</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> omega<span class="op">,</span> scale<span class="op">,</span> sigma<span class="op">,</span> tau<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Initialize eigenvectors to the identity matrix</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        eigenvectors<span class="op">[</span>i<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> i<span class="op">;</span> j<span class="op">++)</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> eigenvectors<span class="op">[</span>j<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Compute the first Householder reflection</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    scale <span class="op">=</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">])</span> <span class="op">+</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">]);</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    sigma <span class="op">=</span> <span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">?</span> <span class="op">-</span>sqrt<span class="op">(</span>scale<span class="op">)</span> <span class="op">:</span> sqrt<span class="op">(</span>scale<span class="op">);</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    subdiagonal<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> sigma<span class="op">;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    tau <span class="op">=</span> sigma <span class="op">*</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> sigma<span class="op">;</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    omega <span class="op">=</span> scale <span class="op">-</span> tau<span class="op">;</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>omega <span class="op">&gt;</span> <span class="fl">0.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        omega <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> omega<span class="op">;</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        sigma <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            tau <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span>i<span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">+</span> matrix<span class="op">[</span>i<span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            temp_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> omega <span class="op">*</span> tau<span class="op">;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            sigma <span class="op">+=</span> householder_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">*</span> tau<span class="op">;</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        sigma <span class="op">*=</span> <span class="fl">0.5</span> <span class="op">*</span> SQUARE<span class="op">(</span>omega<span class="op">);</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            temp_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">-=</span> sigma <span class="op">*</span> householder_vector<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        diagonal<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        diagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">2.0</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        diagonal<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">2</span><span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> <span class="fl">2.0</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;</span> size<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            tau <span class="op">=</span> omega <span class="op">*</span> householder_vector<span class="op">[</span>j<span class="op">];</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">-=</span> tau <span class="op">*</span> householder_vector<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> temp_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            diagonal<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span>i<span class="op">][</span>i<span class="op">];</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="compute_eigensystem_symmetric_3x3">compute_eigensystem_symmetric_3x3()</h3>
+<p>Computes eigenvalues and eigenvectors of a symmetric 3x3 matrix using
+the QL algorithm with implicit shifts.</p>
+<h4 id="parameters-1">Parameters</h4>
+<ul>
+<li><code>matrix</code>: Input symmetric matrix.</li>
+<li><code>eigenvectors</code>: Eigenvector matrix (column-wise).</li>
+<li><code>eigenvalues</code>: Output eigenvalues.</li>
+</ul>
+<h4 id="returns">Returns</h4>
+<ul>
+<li><code>0</code> on success.</li>
+<li><code>-1</code> if the iteration fails to converge.</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="dt">int</span> compute_eigensystem_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvalues<span class="op">[</span><span class="dv">3</span><span class="op">])</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">const</span> <span class="dt">int</span> size <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">const</span> <span class="dt">int</span> max_iterations <span class="op">=</span> <span class="dv">30</span><span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> subdiagonal<span class="op">[</span><span class="dv">3</span><span class="op">];</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> g<span class="op">,</span> r<span class="op">,</span> p<span class="op">,</span> f<span class="op">,</span> b<span class="op">,</span> s<span class="op">,</span> c<span class="op">,</span> t<span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> iteration_count<span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> m<span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Check for diagonal matrix with unit entries</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">&amp;&amp;</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">&amp;&amp;</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> size<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>i <span class="op">==</span> j<span class="op">)</span> <span class="op">?</span> <span class="fl">1.0</span> <span class="op">:</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="op">}</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            eigenvalues<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span>i<span class="op">][</span>i<span class="op">];</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    tridiagonalize_symmetric_3x3<span class="op">(</span>matrix<span class="op">,</span> eigenvectors<span class="op">,</span> eigenvalues<span class="op">,</span> subdiagonal<span class="op">);</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> l <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> l <span class="op">&lt;</span> size <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> l<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        iteration_count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">for</span> <span class="op">(</span>m <span class="op">=</span> l<span class="op">;</span> m <span class="op">&lt;=</span> size <span class="op">-</span> <span class="dv">2</span><span class="op">;</span> m<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                g <span class="op">=</span> fabs<span class="op">(</span>eigenvalues<span class="op">[</span>m<span class="op">])</span> <span class="op">+</span> fabs<span class="op">(</span>eigenvalues<span class="op">[</span>m<span class="op">+</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>subdiagonal<span class="op">[</span>m<span class="op">])</span> <span class="op">+</span> g <span class="op">==</span> g<span class="op">)</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="op">}</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> <span class="op">(</span>m <span class="op">==</span> l<span class="op">)</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> <span class="op">(</span>iteration_count<span class="op">++</span> <span class="op">&gt;=</span> max_iterations<span class="op">)</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            g <span class="op">=</span> <span class="op">(</span>eigenvalues<span class="op">[</span>l<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> eigenvalues<span class="op">[</span>l<span class="op">])</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2.0</span> <span class="op">*</span> subdiagonal<span class="op">[</span>l<span class="op">]);</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>g<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            g <span class="op">=</span> eigenvalues<span class="op">[</span>m<span class="op">]</span> <span class="op">-</span> eigenvalues<span class="op">[</span>l<span class="op">]</span> <span class="op">+</span> subdiagonal<span class="op">[</span>l<span class="op">]</span> <span class="op">/</span> <span class="op">(</span>g <span class="op">+</span> <span class="op">(</span>g <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> fabs<span class="op">(</span>r<span class="op">)</span> <span class="op">:</span> <span class="op">-</span>fabs<span class="op">(</span>r<span class="op">)));</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            s <span class="op">=</span> c <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            p <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> m <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&gt;=</span> l<span class="op">;</span> i<span class="op">--)</span> <span class="op">{</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                f <span class="op">=</span> s <span class="op">*</span> subdiagonal<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                b <span class="op">=</span> c <span class="op">*</span> subdiagonal<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>f<span class="op">)</span> <span class="op">&gt;</span> fabs<span class="op">(</span>g<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    c <span class="op">=</span> g <span class="op">/</span> f<span class="op">;</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>c<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    subdiagonal<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> f <span class="op">*</span> r<span class="op">;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    c <span class="op">*=</span> <span class="op">(</span>s <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> r<span class="op">);</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="op">}</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    s <span class="op">=</span> f <span class="op">/</span> g<span class="op">;</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>s<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    subdiagonal<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> g <span class="op">*</span> r<span class="op">;</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    s <span class="op">*=</span> <span class="op">(</span>c <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> r<span class="op">);</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="op">}</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                g <span class="op">=</span> eigenvalues<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> p<span class="op">;</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                r <span class="op">=</span> <span class="op">(</span>eigenvalues<span class="op">[</span>i<span class="op">]</span> <span class="op">-</span> g<span class="op">)</span> <span class="op">*</span> s <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> c <span class="op">*</span> b<span class="op">;</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                p <span class="op">=</span> s <span class="op">*</span> r<span class="op">;</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                eigenvalues<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> g <span class="op">+</span> p<span class="op">;</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                g <span class="op">=</span> c <span class="op">*</span> r <span class="op">-</span> b<span class="op">;</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> size<span class="op">;</span> k<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    t <span class="op">=</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">+</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> s <span class="op">*</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span> <span class="op">+</span> c <span class="op">*</span> t<span class="op">;</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span>   <span class="op">=</span> c <span class="op">*</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> s <span class="op">*</span> t<span class="op">;</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="op">}</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="op">}</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            eigenvalues<span class="op">[</span>l<span class="op">]</span> <span class="op">-=</span> p<span class="op">;</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            subdiagonal<span class="op">[</span>l<span class="op">]</span> <span class="op">=</span> g<span class="op">;</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            subdiagonal<span class="op">[</span>m<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+
             </div>
         </main>
 

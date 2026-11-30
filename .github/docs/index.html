@@ -340,6 +340,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -430,284 +431,219 @@ window.baseDomain = "https://comphy-lab.org/MultiRheoFlow";
                                 
                 
                 <h1 id="multirheoflow">MultiRheoFlow</h1>
-                <p><em>An extensible framework for multiphase flows with
-                complex rheology, built on Basilisk C</em></p>
-                <h2 id="overview">Overview</h2>
-                <p>MultiRheoFlow is an open-source multiphase,
-                multirheology extension of the <a
-                href="https://github.com/comphy-lab/Viscoelastic3D/releases/tag/v2.5.1">ElastoFlow</a>
-                solver. It provides a catalogue of models implemented in
-                <a href="https://basilisk.fr">Basilisk C</a>, leveraging
-                adaptive mesh refinement for high-fidelity simulations
-                of non-Newtonian fluids and viscoelastic materials with
-                free surfaces, interfaces, and capillary effects.</p>
-                <p>Developed at the <a
-                href="https://comphy-lab.org/">Computational Multiphase
-                Physics (CoMPhy) Lab</a> at the University of Twente,
-                MultiRheoFlow provides a modular platform where
-                different rheological constitutive equations can be
-                integrated with multiphase flow scenarios.</p>
-                <h2 id="key-features">Key Features</h2>
-                <ul>
-                <li><strong>Diverse Rheology Models</strong>: Simulates
-                a wide spectrum of material behaviors:
-                <ul>
-                <li>Newtonian fluids (done ✅)</li>
-                <li>Viscoelastic fluids (Oldroyd-B - done ✅, Giesekus -
-                good to have 🍀, FENE-P - urgent 📌)</li>
-                <li>Yield-stress materials (Bingham - done ✅,
-                Herschel-Bulkley - done ✅)</li>
-                <li>Elastoviscoplastic materials (Saramito model - good
-                to have 🍀)</li>
-                </ul></li>
-                <li><strong>Multiphase Capabilities</strong>: Handles
-                interfacial dynamics with:
-                <ul>
-                <li>Two-phase and multiphase flow support</li>
-                <li>Accurate surface tension and capillary effects</li>
-                <li>Interface capturing via the volume-of-fluid
-                method</li>
-                <li>Arbitrary density and viscosity contrasts</li>
-                </ul></li>
-                <li><strong>High-Performance Computing</strong>:
-                Leverages Basilisk’s advantages:
-                <ul>
-                <li>Adaptive mesh refinement for computational
-                efficiency</li>
-                <li>Parallelization for large-scale simulations</li>
-                <li>2D, axisymmetric, and 3D simulation
-                capabilities</li>
-                </ul></li>
-                <li><strong>Log-Conformation Method</strong>: Ensures
-                stability for highly elastic flows using advanced
-                numerical techniques</li>
-                </ul>
-                <h2 id="test-cases">Test Cases</h2>
-                <ul>
-                <li><code>simulationCases/dropImpact.c</code></li>
-                <li><code>simulationCases/dropImpact-EVP.c</code></li>
-                <li><code>simulationCases/dropImpact-EVP-HB.c</code></li>
-                <li><code>simulationCases/dropAtomisation.c</code></li>
-                <li><code>simulationCases/pinchOff.c</code></li>
-                <li><code>simulationCases/testEigenDecomposition.c</code></li>
-                <li>Parameter files such as:
-                <ul>
-                <li><code>default-VE.params</code></li>
-                <li><code>default-EVP.params</code></li>
-                <li><code>default-EVP-HB.params</code></li>
-                <li><code>simulationCases/Bo0.0010.dat</code></li>
-                </ul></li>
-                </ul>
-                <h2 id="repository-structure">Repository Structure</h2>
-                <ul>
-                <li><code>runSimulation.sh</code>: Root-level runner
-                using <code>--case</code> and <code>--input</code>.</li>
-                <li><code>default-*.params</code>: Root-level default
-                parameter files for drop-impact variants.</li>
-                <li><code>src-local/</code>: Project-specific Basilisk
-                headers and helpers.</li>
-                <li><code>simulationCases/</code>: Simulation entry
-                points and case utilities.</li>
-                <li><code>postProcess/</code>: Post-processing and
-                visualization tools.</li>
-                <li><code>.github/</code>: Documentation and CI tooling
-                (generated docs go to <code>.github/docs/</code>).</li>
-                <li>Root scripts such as
-                <code>reset_install_requirements.sh</code>.</li>
-                </ul>
-                <h2 id="running-the-code">Running the Code</h2>
-                <h3 id="install-basilisk">Install Basilisk</h3>
-                <ul>
-                <li>Follow the instructions <a
-                href="http://basilisk.fr/src/INSTALL">here</a>.</li>
-                <li>For macOS and Linux, you can use
-                <code>reset_install_requirements.sh</code>.</li>
-                <li>For Windows, we recommend using WSL; please report
-                any issues you find.</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prerequisites: Basilisk installation (http://basilisk.fr)</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/comphy-lab/RheoMultiFlow.git</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> RheoMultiFlow</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-29 <span class="at">--hard</span></span></code></pre></div></div>
-                <p>Update <code>v2026-01-29</code> with the latest
-                version.</p>
-                <h3 id="compile-a-case-with-make">Compile a Case with
-                Make</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> simulationCases</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> dropImpact.tst</span></code></pre></div></div>
-                <p>To disable on-the-fly visualization:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> simulationCases</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">CFLAGS</span><span class="op">=</span>-DDISPLAY=-1 <span class="fu">make</span> dropImpact.tst</span></code></pre></div></div>
-                <h3 id="run-via-root-runner">Run via Root Runner</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runSimulation.sh</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact.c</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact-EVP.c</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact-EVP-HB.c</span></code></pre></div></div>
-                <p>Defaults:</p>
-                <ul>
-                <li><code>--case</code> -&gt;
-                <code>simulationCases/dropImpact.c</code></li>
-                <li><code>--input</code> -&gt;
-                <code>default-VE.params</code></li>
-                </ul>
-                <p>When a different case is provided and
-                <code>--input</code> is omitted,
-                <code>runSimulation.sh</code> uses case-specific
-                defaults:</p>
-                <ul>
-                <li><code>dropImpact</code> -&gt;
-                <code>default-VE.params</code></li>
-                <li><code>dropImpact-EVP</code> -&gt;
-                <code>default-EVP.params</code></li>
-                <li><code>dropImpact-EVP-HB</code> -&gt;
-                <code>default-EVP-HB.params</code></li>
-                </ul>
-                <p>Parameter keys:</p>
-                <ul>
-                <li>VE and EVP: <code>MAXlevel</code>,
-                <code>Ldomain</code> (or <code>L0</code>),
-                <code>tmax</code>, <code>We</code>, <code>Ohs</code>,
-                <code>Oha</code>, <code>De</code>, <code>Ec</code></li>
-                <li>EVP-HB: <code>MAXlevel</code>, <code>Ldomain</code>
-                (or <code>L0</code>), <code>tmax</code>,
-                <code>We</code>, <code>Ohs</code>, <code>Oha</code>,
-                <code>Ohp</code>, <code>Ec</code>, <code>J</code>,
-                <code>n</code> (or <code>nHB</code>)
-                <ul>
-                <li><code>De</code> is computed internally as
-                <code>De = Ohp/Ec</code></li>
-                </ul></li>
-                </ul>
-                <p>You can also override defaults by passing a parameter
-                file:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact-EVP-HB.c <span class="dt">\</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--input</span> default-EVP-HB.params</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact-EVP-HB.c <span class="dt">\</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--input</span> my-custom.params</span></code></pre></div></div>
-                <h3 id="legacy-wrapper">Legacy Wrapper</h3>
-                <p><code>simulationCases/runCases.sh</code> remains
-                available as a compatibility wrapper around
-                <code>runSimulation.sh</code>:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> simulationCases</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runCases.sh dropImpact-EVP-HB default-EVP-HB.params</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> cleanup.sh dropImpact-EVP-HB</span></code></pre></div></div>
-                <h3 id="compile-and-run-from-cli">Compile and Run from
-                CLI</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">qcc</span> <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> <span class="at">-I</span><span class="va">$PWD</span>/src-local <span class="dt">\</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  simulationCases/dropImpact.c <span class="at">-o</span> dropImpact <span class="at">-lm</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./dropImpact</span></span></code></pre></div></div>
-                <h3 id="compile-and-run-with-mpi-macos">Compile and Run
-                with MPI (macOS)</h3>
-                <blockquote>
-                <p>Note: you should have OpenMPI installed.</p>
-                </blockquote>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">CC99</span><span class="op">=</span><span class="st">&#39;mpicc -std=c99 -D_GNU_SOURCE=1&#39;</span> <span class="ex">qcc</span> <span class="at">-Wall</span> <span class="at">-O2</span> <span class="at">-D_MPI</span><span class="op">=</span>1 <span class="dt">\</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-disable-dimensions</span> <span class="at">-I</span><span class="va">$PWD</span>/src-local simulationCases/dropImpact.c <span class="dt">\</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> dropImpact <span class="at">-lm</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">mpirun</span> <span class="at">-np</span> <span class="va">$NUM_PROCESSORS_TO_USE</span> ./dropImpact</span></code></pre></div></div>
-                <h2 id="post-processing">Post-Processing</h2>
-                <ul>
-                <li><code>postProcess/VideoAxi.py</code></li>
-                <li><code>postProcess/getData-elastic-scalar2D.c</code></li>
-                <li><code>postProcess/getFacet2D.c</code></li>
-                </ul>
-                <h2 id="documentation">Documentation</h2>
-                <p>Generate the documentation locally:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.github/scripts/build.sh</span></span></code></pre></div></div>
-                <p>Preview locally:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.github/scripts/deploy.sh</span></span></code></pre></div></div>
-                <h2 id="contributing">Contributing</h2>
-                <p>Contributions to MultiRheoFlow are welcome! Please
-                see our <a href="Contributing.md.html">Contributing</a> guide
-                for details on how to submit code, report bugs, or
-                request features.</p>
-                <h2 id="license">License</h2>
-                <p>This project is licensed under the GNU GPLv3 License.
-                See the <a href="LICENSE">LICENSE</a> file for details,
-                consistent with Basilisk’s licensing.</p>
-                <h2 id="acknowledgments">Acknowledgments</h2>
-                <p>MultiRheoFlow builds upon ElastoFlow and the Basilisk
-                C framework.</p>
-                <h2 id="generated-documentation">Generated
-                Documentation</h2>
-                <h3 id="root-directory">Root Directory</h3>
-                <ul>
-                <li><a
-                href="default-EVP-HB.params.html">default-EVP-HB.params</a></li>
-                <li><a
-                href="default-EVP.params.html">default-EVP.params</a></li>
-                <li><a
-                href="default-VE.params.html">default-VE.params</a></li>
-                <li><a
-                href="runSimulation.sh.html">runSimulation.sh</a></li>
-                </ul>
-                <h3 id="postprocess">postProcess</h3>
-                <ul>
-                <li><a
-                href="postProcess/VideoAxi.py.html">postProcess/VideoAxi.py</a></li>
-                <li><a
-                href="postProcess/getData-elastic-scalar2D.c.html">postProcess/getData-elastic-scalar2D.c</a></li>
-                <li><a
-                href="postProcess/getFacet2D.c.html">postProcess/getFacet2D.c</a></li>
-                </ul>
-                <h3 id="simulationcases">simulationCases</h3>
-                <ul>
-                <li><a
-                href="simulationCases/cleanup.sh.html">simulationCases/cleanup.sh</a></li>
-                <li><a
-                href="simulationCases/dropAtomisation.c.html">simulationCases/dropAtomisation.c</a></li>
-                <li><a
-                href="simulationCases/dropImpact-EVP-HB.c.html">simulationCases/dropImpact-EVP-HB.c</a></li>
-                <li><a
-                href="simulationCases/dropImpact-EVP.c.html">simulationCases/dropImpact-EVP.c</a></li>
-                <li><a
-                href="simulationCases/dropImpact.c.html">simulationCases/dropImpact.c</a></li>
-                <li><a
-                href="simulationCases/pinchOff.c.html">simulationCases/pinchOff.c</a></li>
-                <li><a
-                href="simulationCases/runCases.sh.html">simulationCases/runCases.sh</a></li>
-                <li><a
-                href="simulationCases/testEigenDecomposition.c.html">simulationCases/testEigenDecomposition.c</a></li>
-                </ul>
-                <h3 id="src-local">src-local</h3>
-                <ul>
-                <li><a
-                href="src-local/case-params.h.html">src-local/case-params.h</a></li>
-                <li><a
-                href="src-local/eigen_decomposition.h.html">src-local/eigen_decomposition.h</a></li>
-                <li><a
-                href="src-local/log-conform-elastoviscoplastic-HB-scalar-2D.h.html">src-local/log-conform-elastoviscoplastic-HB-scalar-2D.h</a></li>
-                <li><a
-                href="src-local/log-conform-elastoviscoplastic-HB-scalar-3D.h.html">src-local/log-conform-elastoviscoplastic-HB-scalar-3D.h</a></li>
-                <li><a
-                href="src-local/log-conform-elastoviscoplastic-scalar-2D.h.html">src-local/log-conform-elastoviscoplastic-scalar-2D.h</a></li>
-                <li><a
-                href="src-local/log-conform-elastoviscoplastic-scalar-3D.h.html">src-local/log-conform-elastoviscoplastic-scalar-3D.h</a></li>
-                <li><a
-                href="src-local/log-conform-elastoviscoplastic.h.html">src-local/log-conform-elastoviscoplastic.h</a></li>
-                <li><a
-                href="src-local/log-conform-viscoelastic-scalar-2D.h.html">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
-                <li><a
-                href="src-local/log-conform-viscoelastic-scalar-3D.h.html">src-local/log-conform-viscoelastic-scalar-3D.h</a></li>
-                <li><a
-                href="src-local/log-conform-viscoelastic.h.html">src-local/log-conform-viscoelastic.h</a></li>
-                <li><a
-                href="src-local/two-phaseEVP-HB.h.html">src-local/two-phaseEVP-HB.h</a></li>
-                <li><a
-                href="src-local/two-phaseEVP.h.html">src-local/two-phaseEVP.h</a></li>
-                <li><a
-                href="src-local/two-phaseVE.h.html">src-local/two-phaseVE.h</a></li>
-                </ul>
+<p><em>An extensible framework for multiphase flows with complex
+rheology, built on Basilisk C</em></p>
+<h2 id="overview">Overview</h2>
+<p>MultiRheoFlow is an open-source multiphase, multirheology extension
+of the <a href="https://github.com/comphy-lab/Viscoelastic3D/releases/tag/v2.5.1" rel="noopener noreferrer">ElastoFlow</a>
+solver. It provides a catalogue of models implemented in <a href="https://basilisk.fr" rel="noopener noreferrer">Basilisk C</a>, leveraging adaptive mesh
+refinement for high-fidelity simulations of non-Newtonian fluids and
+viscoelastic materials with free surfaces, interfaces, and capillary
+effects.</p>
+<p>Developed at the <a href="https://comphy-lab.org/" rel="noopener noreferrer">Computational
+Multiphase Physics (CoMPhy) Lab</a> at Durham University, MultiRheoFlow
+provides a modular platform where different rheological constitutive
+equations can be integrated with multiphase flow scenarios.</p>
+<h2 id="key-features">Key Features</h2>
+<ul>
+<li><strong>Diverse Rheology Models</strong>: Simulates a wide spectrum
+of material behaviors:
+<ul>
+<li>Newtonian fluids (done ✅)</li>
+<li>Viscoelastic fluids (Oldroyd-B - done ✅, Giesekus - good to have
+🍀, FENE-P - urgent 📌)</li>
+<li>Yield-stress materials (Bingham - done ✅, Herschel-Bulkley - done
+✅)</li>
+<li>Elastoviscoplastic materials (Saramito model - done ✅)</li>
+</ul></li>
+<li><strong>Multiphase Capabilities</strong>: Handles interfacial
+dynamics with:
+<ul>
+<li>Two-phase and multiphase flow support</li>
+<li>Accurate surface tension and capillary effects</li>
+<li>Interface capturing via the volume-of-fluid method</li>
+<li>Arbitrary density and viscosity contrasts</li>
+</ul></li>
+<li><strong>High-Performance Computing</strong>: Leverages Basilisk’s
+advantages:
+<ul>
+<li>Adaptive mesh refinement for computational efficiency</li>
+<li>Parallelization for large-scale simulations</li>
+<li>2D, axisymmetric, and 3D simulation capabilities</li>
+</ul></li>
+<li><strong>Log-Conformation Method</strong>: Ensures stability for
+highly elastic flows using advanced numerical techniques</li>
+</ul>
+<h2 id="test-cases">Test Cases</h2>
+<ul>
+<li><code>simulationCases/dropImpact.c</code></li>
+<li><code>simulationCases/dropImpact-EVP.c</code></li>
+<li><code>simulationCases/dropImpact-EVP-HB.c</code></li>
+<li><code>simulationCases/dropAtomisation.c</code></li>
+<li><code>simulationCases/pinchOff.c</code></li>
+<li><code>simulationCases/testEigenDecomposition.c</code></li>
+<li>Parameter files such as:
+<ul>
+<li><code>default-VE.params</code></li>
+<li><code>default-EVP.params</code></li>
+<li><code>default-EVP-HB.params</code></li>
+<li><code>simulationCases/Bo0.0010.dat</code></li>
+</ul></li>
+</ul>
+<h2 id="repository-structure">Repository Structure</h2>
+<ul>
+<li><code>runSimulation.sh</code>: Root-level runner using
+<code>--case</code> and <code>--input</code>.</li>
+<li><code>default-*.params</code>: Root-level default parameter files
+for drop-impact variants.</li>
+<li><code>src-local/</code>: Project-specific Basilisk headers and
+helpers.</li>
+<li><code>simulationCases/</code>: Simulation entry points and case
+utilities.</li>
+<li><code>postProcess/</code>: Post-processing and visualization
+tools.</li>
+<li><code>.github/</code>: Documentation and CI tooling (generated docs
+go to <code>.github/docs/</code>).</li>
+</ul>
+<h2 id="running-the-code">Running the Code</h2>
+<h3 id="install-basilisk">Install Basilisk</h3>
+<ul>
+<li>Follow the instructions <a href="http://basilisk.fr/src/INSTALL" rel="noopener noreferrer">here</a>.</li>
+<li>For Windows, we recommend using WSL; please report any issues you
+find.</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Prerequisites: Basilisk installation (http://basilisk.fr)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">git</span> clone https://github.com/comphy-lab/MultiRheoFlow.git</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> MultiRheoFlow</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/v2026-08-30/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-08-30 <span class="at">--hard</span></span></code></pre></div></div>
+<p>Update <code>v2026-08-30</code> with the latest <a href="https://github.com/comphy-lab/basilisk-C/releases" rel="noopener noreferrer">basilisk-C
+release</a>. The <code>basilisk/</code> tree is gitignored.</p>
+<h3 id="compile-a-case-with-make">Compile a Case with Make</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> simulationCases</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">make</span> dropImpact.tst</span></code></pre></div></div>
+<p>To disable on-the-fly visualization:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> simulationCases</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="va">CFLAGS</span><span class="op">=</span>-DDISPLAY=-1 <span class="fu">make</span> dropImpact.tst</span></code></pre></div></div>
+<h3 id="run-via-root-runner">Run via Root Runner</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runSimulation.sh</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact.c</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact-EVP.c</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact-EVP-HB.c</span></code></pre></div></div>
+<p>Defaults:</p>
+<ul>
+<li><code>--case</code> -&gt;
+<code>simulationCases/dropImpact.c</code></li>
+<li><code>--input</code> -&gt; <code>default-VE.params</code></li>
+</ul>
+<p>When a different case is provided and <code>--input</code> is
+omitted, <code>runSimulation.sh</code> uses case-specific defaults:</p>
+<ul>
+<li><code>dropImpact</code> -&gt; <code>default-VE.params</code></li>
+<li><code>dropImpact-EVP</code> -&gt;
+<code>default-EVP.params</code></li>
+<li><code>dropImpact-EVP-HB</code> -&gt;
+<code>default-EVP-HB.params</code></li>
+</ul>
+<p>Parameter keys:</p>
+<ul>
+<li>VE and EVP: <code>MAXlevel</code>, <code>Ldomain</code> (or
+<code>L0</code>), <code>tmax</code>, <code>We</code>, <code>Ohs</code>,
+<code>Oha</code>, <code>De</code>, <code>Ec</code></li>
+<li>EVP-HB: <code>MAXlevel</code>, <code>Ldomain</code> (or
+<code>L0</code>), <code>tmax</code>, <code>We</code>, <code>Ohs</code>,
+<code>Oha</code>, <code>Ohp</code>, <code>Ec</code>, <code>J</code>,
+<code>n</code> (or <code>nHB</code>)
+<ul>
+<li><code>De</code> is computed internally as
+<code>De = Ohp/Ec</code></li>
+</ul></li>
+</ul>
+<p>You can also override defaults by passing a parameter file:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact-EVP-HB.c <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="at">--input</span> default-EVP-HB.params</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runSimulation.sh <span class="at">--case</span> simulationCases/dropImpact-EVP-HB.c <span class="dt">\</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="at">--input</span> my-custom.params</span></code></pre></div></div>
+<h3 id="legacy-wrapper">Legacy Wrapper</h3>
+<p><code>simulationCases/runCases.sh</code> remains available as a
+compatibility wrapper around <code>runSimulation.sh</code>:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> simulationCases</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runCases.sh dropImpact-EVP-HB default-EVP-HB.params</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> cleanup.sh dropImpact-EVP-HB</span></code></pre></div></div>
+<h3 id="compile-and-run-from-cli">Compile and Run from CLI</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">qcc</span> <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> <span class="at">-I</span><span class="va">$PWD</span>/src-local <span class="dt">\</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  simulationCases/dropImpact.c <span class="at">-o</span> dropImpact <span class="at">-lm</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./dropImpact</span></span></code></pre></div></div>
+<h3 id="compile-and-run-with-mpi-macos">Compile and Run with MPI
+(macOS)</h3>
+<blockquote>
+<p>Note: you should have OpenMPI installed.</p>
+</blockquote>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="va">CC99</span><span class="op">=</span><span class="st">'mpicc -std=c99 -D_GNU_SOURCE=1'</span> <span class="ex">qcc</span> <span class="at">-Wall</span> <span class="at">-O2</span> <span class="at">-D_MPI</span><span class="op">=</span>1 <span class="dt">\</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="at">-disable-dimensions</span> <span class="at">-I</span><span class="va">$PWD</span>/src-local simulationCases/dropImpact.c <span class="dt">\</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="at">-o</span> dropImpact <span class="at">-lm</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">mpirun</span> <span class="at">-np</span> <span class="va">$NUM_PROCESSORS_TO_USE</span> ./dropImpact</span></code></pre></div></div>
+<h2 id="post-processing">Post-Processing</h2>
+<ul>
+<li><code>postProcess/VideoAxi.py</code></li>
+<li><code>postProcess/getData-elastic-scalar2D.c</code></li>
+<li><code>postProcess/getFacet2D.c</code></li>
+</ul>
+<h2 id="documentation">Documentation</h2>
+<p>Generate the documentation locally:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">.github/scripts/build.sh</span></span></code></pre></div></div>
+<p>Preview locally:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">.github/scripts/deploy.sh</span></span></code></pre></div></div>
+<h2 id="contributing">Contributing</h2>
+<p>Contributions to MultiRheoFlow are welcome! Please see our <a href="Contributing.md.html" rel="noopener noreferrer">Contributing</a> guide for details on how to
+submit code, report bugs, or request features.</p>
+<h2 id="license">License</h2>
+<p>This project is licensed under the GNU GPLv3 License. See the <a href="LICENSE" rel="noopener noreferrer">LICENSE</a> file for details, consistent with Basilisk’s
+licensing.</p>
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p>MultiRheoFlow builds upon ElastoFlow and the Basilisk C
+framework.</p>
+<h2 id="generated-documentation">Generated Documentation</h2>
+<h3 id="root-directory">Root Directory</h3>
+<ul>
+<li><a href="default-EVP-HB.params.html" rel="noopener noreferrer">default-EVP-HB.params</a></li>
+<li><a href="default-EVP.params.html" rel="noopener noreferrer">default-EVP.params</a></li>
+<li><a href="default-VE.params.html" rel="noopener noreferrer">default-VE.params</a></li>
+<li><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></li>
+</ul>
+<h3 id="postprocess">postProcess</h3>
+<ul>
+<li><a href="postProcess/VideoAxi.py.html" rel="noopener noreferrer">postProcess/VideoAxi.py</a></li>
+<li><a href="postProcess/getData-elastic-scalar2D.c.html" rel="noopener noreferrer">postProcess/getData-elastic-scalar2D.c</a></li>
+<li><a href="postProcess/getFacet2D.c.html" rel="noopener noreferrer">postProcess/getFacet2D.c</a></li>
+</ul>
+<h3 id="simulationcases">simulationCases</h3>
+<ul>
+<li><a href="simulationCases/cleanup.sh.html" rel="noopener noreferrer">simulationCases/cleanup.sh</a></li>
+<li><a href="simulationCases/dropAtomisation.c.html" rel="noopener noreferrer">simulationCases/dropAtomisation.c</a></li>
+<li><a href="simulationCases/dropImpact-EVP-HB.c.html" rel="noopener noreferrer">simulationCases/dropImpact-EVP-HB.c</a></li>
+<li><a href="simulationCases/dropImpact-EVP.c.html" rel="noopener noreferrer">simulationCases/dropImpact-EVP.c</a></li>
+<li><a href="simulationCases/dropImpact.c.html" rel="noopener noreferrer">simulationCases/dropImpact.c</a></li>
+<li><a href="simulationCases/pinchOff.c.html" rel="noopener noreferrer">simulationCases/pinchOff.c</a></li>
+<li><a href="simulationCases/runCases.sh.html" rel="noopener noreferrer">simulationCases/runCases.sh</a></li>
+<li><a href="simulationCases/testEigenDecomposition.c.html" rel="noopener noreferrer">simulationCases/testEigenDecomposition.c</a></li>
+</ul>
+<h3 id="src-local">src-local</h3>
+<ul>
+<li><a href="src-local/case-params.h.html" rel="noopener noreferrer">src-local/case-params.h</a></li>
+<li><a href="src-local/eigen_decomposition.h.html" rel="noopener noreferrer">src-local/eigen_decomposition.h</a></li>
+<li><a href="src-local/log-conform-elastoviscoplastic-HB-scalar-2D.h.html" rel="noopener noreferrer">src-local/log-conform-elastoviscoplastic-HB-scalar-2D.h</a></li>
+<li><a href="src-local/log-conform-elastoviscoplastic-HB-scalar-3D.h.html" rel="noopener noreferrer">src-local/log-conform-elastoviscoplastic-HB-scalar-3D.h</a></li>
+<li><a href="src-local/log-conform-elastoviscoplastic-scalar-2D.h.html" rel="noopener noreferrer">src-local/log-conform-elastoviscoplastic-scalar-2D.h</a></li>
+<li><a href="src-local/log-conform-elastoviscoplastic-scalar-3D.h.html" rel="noopener noreferrer">src-local/log-conform-elastoviscoplastic-scalar-3D.h</a></li>
+<li><a href="src-local/log-conform-elastoviscoplastic.h.html" rel="noopener noreferrer">src-local/log-conform-elastoviscoplastic.h</a></li>
+<li><a href="src-local/log-conform-viscoelastic-scalar-2D.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
+<li><a href="src-local/log-conform-viscoelastic-scalar-3D.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic-scalar-3D.h</a></li>
+<li><a href="src-local/log-conform-viscoelastic.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic.h</a></li>
+<li><a href="src-local/two-phaseEVP-HB.h.html" rel="noopener noreferrer">src-local/two-phaseEVP-HB.h</a></li>
+<li><a href="src-local/two-phaseEVP.h.html" rel="noopener noreferrer">src-local/two-phaseEVP.h</a></li>
+<li><a href="src-local/two-phaseVE.h.html" rel="noopener noreferrer">src-local/two-phaseVE.h</a></li>
+</ul>
+
             </div>
         </main>
 
